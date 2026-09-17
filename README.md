@@ -1,156 +1,167 @@
-# Procena broja stanovnika iz satelitskih snimaka
+# Population estimation from satellite imagery
 
-Projekat iz Dubokog učenja (DMI, UNSPMF). Duboki modeli procenjuju broj stanovnika
-naselja u Srbiji (bez Kosova i Metohije) iz javno dostupnih podataka daljinskog
-osmatranja; procene se porede sa zvaničnim popisom 2022. Tim: Nikola Jarić i
-Aleksandar Zdravković.
+A project for the Deep Learning course at the Department of Mathematics and Informatics,
+Faculty of Sciences, University of Novi Sad. Deep models estimate the population of
+settlements in Serbia (excluding Kosovo and Metohija) from publicly available remote
+sensing data, and the estimates are compared with the official 2022 census. Team: Nikola
+Jarić and Aleksandar Zdravković.
 
 ```mermaid
 flowchart LR
-  S["Sentinel-2 L2A<br/>openEO"] --> P1["1 · pločice 2.24 km<br/>ResNet-18, loss na sumi"]
-  O["Overture<br/>otisci zgrada"] --> P2["2 · 14 atributa<br/>MLP · GBM · TabFM"]
-  O --> P2b["2b · raster 2 kanala<br/>ResNet-18"]
-  S --> F2["F2 · multimodalni<br/>2 trupa + MLP grana"]
+  S["Sentinel-2 L2A<br/>openEO"] --> P1["1 · 2.24 km tiles<br/>ResNet-18, loss on the sum"]
+  O["Overture<br/>building footprints"] --> P2["2 · 14 features<br/>MLP · GBM · TabFM"]
+  O --> P2b["2b · 2-channel raster<br/>ResNet-18"]
+  S --> F2["F2 · multimodal<br/>2 backbones + MLP branch"]
   O --> F2
-  P1 --> F1["F1 · stacking<br/>Ridge u log prostoru"]
+  P1 --> F1["F1 · stacking<br/>Ridge in log space"]
   P2 --> F1
   F2 --> F1
-  P2b -. "odbačen: R²log 0.67" .-> F1
-  C["Popis 2022<br/>RZS"] --> L(["labela: log1p(pop)"])
+  P2b -. "dropped: R²log 0.67" .-> F1
+  C["2022 census<br/>SORS"] --> L(["label: log1p(pop)"])
 ```
 
-## Pristupi
+## Approaches
 
-Dva komplementarna osnovna pristupa i dva načina fuzije:
+Two complementary base approaches and two ways of fusing them:
 
-| # | Notebook | Ulaz | Ideja |
+| # | Notebook | Input | Idea |
 |---|---|---|---|
-| 1 | `02_tiles_train.ipynb` | Sentinel-2 pločice 2.24 km | broj stanovnika po pločici (softplus), suma pločica = naselje, loss na sumi; naselja variraju od sela do grada, pa fiksan isečak po naselju ne radi (MAUP) |
-| 2 | `03_footprint_train.ipynb` | 14 strukturiranih atributa otisaka zgrada po naselju, svi iz geometrije (količina, oblik, raspored) | MLP na `log1p(pop)`; gradient boosting kao referentna linija |
-| 2b | `03_footprint_train.ipynb` | isti otisci, rasterizovani u 2 kanala (pokrivenost, gustina zgrada) | ResNet-18 regresija na `log1p(pop)`: da li prostorni raspored nosi nešto preko brojača? |
-| 2c | `03_footprint_train.ipynb` | isti atributi, isti foldovi | TabFM (tabelarni foundation model, Google, jun 2026): bez treninga po foldu, ceo fold ide u kontekst, predikcija u jednom prolazu |
-| F1 | `05_fusion_train.ipynb` | OOF predikcije pristupa 1/2/2b i F2 | stacking (Ridge u log prostoru) + post-hoc kalibracija po pristupu; bez GPU-a |
-| F2 | `04_multimodal_train.ipynb` | Sentinel isečak + footprint raster + 14 strukturiranih atributa istog naselja | dva ResNet-18 trupa (512-dim svaki) + MLP grana (32-dim), konkatenacija u zajedničku glavu, end-to-end |
+| 1 | `02_tiles_train.ipynb` | Sentinel-2 tiles, 2.24 km | population per tile (softplus), a settlement is the sum of its tiles, loss on the sum; settlements range from villages to cities, so a fixed crop per settlement does not work (MAUP) |
+| 2 | `03_footprint_train.ipynb` | 14 structured building-footprint features per settlement, all derived from geometry (amount, shape, layout) | MLP on `log1p(pop)`; gradient boosting as the baseline |
+| 2b | `03_footprint_train.ipynb` | the same footprints, rasterised into 2 channels (coverage, building density) | ResNet-18 regression on `log1p(pop)`: does the spatial layout carry anything beyond the counts? |
+| 2c | `03_footprint_train.ipynb` | the same features, the same folds | TabFM (tabular foundation model, Google, June 2026): no training per fold, the whole fold goes into the context and prediction takes one pass |
+| F1 | `05_fusion_train.ipynb` | OOF predictions of approaches 1, 2 and F2 (2b is dropped, see Results) | stacking (Ridge in log space) plus post-hoc calibration per approach; no GPU needed |
+| F2 | `04_multimodal_train.ipynb` | Sentinel crop + footprint raster + the 14 structured features of the same settlement | two ResNet-18 backbones (512-d each) and an MLP branch (32-d), concatenated into a shared head, trained end to end |
 
-Svi pristupi dele isti evaluacioni protokol (`core`): 5-struka GroupKFold
-podela po opštinama (bez prostornog curenja između trening i validacionog skupa),
-out-of-fold (OOF) predikcija za svako naselje tačno jednom, isti skup metrika i
-rezime grafik; rezultati su direktno uporedivi između pristupa.
+All approaches share one evaluation protocol (`core`): a 5-fold GroupKFold split by
+municipality (no spatial leakage between training and validation), an out-of-fold (OOF)
+prediction for every settlement exactly once, the same set of metrics and the same summary
+plot, so the results are directly comparable across approaches.
 
-Raspodela populacije je ekstremno iskošena (medijana naselja ~265, Beograd ~1,4M), pa bi
-prosečne apsolutne greške i linearni R² na sumama merili samo najveće gradove. Glavne
-metrike su zato R² u log1p prostoru, medijalna procentualna greška (medAPE), relativna
-greška ponderisana populacijom (wMAPE) i bias kao odnos zbirova. Opštinska agregacija se
-računa i bez dve najveće opštine, jer to razdvaja "model ne radi" od "megagradovi se ne
-ekstrapoliraju u GroupKFold-u". Sve računa `core.cv.oof_metrics`.
+The population distribution is extremely skewed (median settlement ~265, Belgrade ~1.4M),
+so mean absolute errors and linear R² on totals would measure only the largest cities. The
+main metrics are therefore R² in log1p space, the median absolute percentage error
+(medAPE), the population-weighted relative error (wMAPE) and the bias as a ratio of totals.
+The municipality-level aggregate is also computed without the two largest municipalities,
+because that separates "the model does not work" from "megacities do not extrapolate under
+GroupKFold". Everything is computed by `core.cv.oof_metrics`.
 
-## Rezultati
+## Results
 
-Brojke sa oznakom izvora su u
-[`results/metrike_po_pristupu.csv`](results/metrike_po_pristupu.csv), koji pravi
-`scripts.report` iz izvršenih svesaka, bez pristupa Databricks nalogu. Grafovi su u
-[`figures/`](figures/).
+The numbers, each tagged with its source notebook, are in
+[`results/metrike_po_pristupu.csv`](results/metrike_po_pristupu.csv), which
+`scripts.report` builds from the executed notebooks without access to the Databricks
+account. The plots are in [`figures/`](figures/).
 
-### Labele su proverene pre modeliranja
+### The labels were checked before modelling
 
-Spajanje popisa sa geometrijom naselja pogađa **99,98%**, to jest 4.721 naselje u 168 opština,
-a zbir se poklapa sa zvaničnim popisnim brojem stanovnika **6.646.833**.
+Joining the census with the settlement geometry matches **99.98%** of 4,721 settlements in
+168 municipalities, and the total agrees with the official census population of
+**6,646,833**.
 
-Popunjenost Overture polja je merena, ne pretpostavljena: **spratnost postoji na 0,76%
-zgrada, visina na 0,05%**, i to neravnomerno po okruzima. Zato je procena izgrađene
-zapremine (spratnost × osnova) odbačena, a svi atributi izvedeni iz 2D geometrije.
+The completeness of the Overture fields was measured, not assumed: **the number of floors
+is present for 0.76% of buildings and the height for 0.05%**, unevenly across districts.
+An estimate of built volume (floors × footprint) was therefore dropped, and every feature
+is derived from 2D geometry.
 
-### Poređenje pristupa, presek od 910 naselja
+### Comparison of approaches on 910 common settlements
 
-Presek je uzet zato što toliko naselja ima **istovremeno** i satelitski isečak i otiske;
-tabelarni model je treniran na svih 4.720, gde daje R²log 0,875.
+This intersection is used because that many settlements have **both** a satellite crop and
+footprints; the tabular model was trained on all 4,720, where it reaches R²log 0.875.
 
-| Pristup | R²log | medAPE | wMAPE |
+| Approach | R²log | medAPE | wMAPE |
 |---|---|---|---|
-| Satelitske pločice (1) | `0.810` ▇▇▇▇▇▇···· | 0.41 | 0.78 |
-| Otisci, tabelarni (2) | `0.905` ▇▇▇▇▇▇▇▇▇· | 0.25 | 0.42 |
-| Multimodalni (F2) | `0.880` ▇▇▇▇▇▇▇▇·· | 0.35 | 0.57 |
-| **Fuzija, stacking (F1)** | `0.925` ▇▇▇▇▇▇▇▇▇· | 0.24 | 0.39 |
+| Satellite tiles (1) | `0.810` ▇▇▇▇▇▇···· | 0.41 | 0.78 |
+| Footprints, tabular (2) | `0.905` ▇▇▇▇▇▇▇▇▇· | 0.25 | 0.42 |
+| Multimodal (F2) | `0.880` ▇▇▇▇▇▇▇▇·· | 0.35 | 0.57 |
+| **Fusion, stacking (F1)** | `0.925` ▇▇▇▇▇▇▇▇▇· | 0.24 | 0.39 |
 
-**Fuzija stackingom je najbolja od svega.** Meta-model najviše težine daje otiscima
-(koeficijent 0,59), uz po 0,26 za pločice i multimodalni. Zajednički multimodalni model
-(0,880) **nije nadmašio svoj najbolji pojedinačni ulaz** (0,905): to je nalaz,
-a ne greška u treningu. Na nivou opština R²log je 0,815, odnosno 0,861 bez dva najveća
-grada, a greška raste sa veličinom naselja: medAPE 0,16 za naselja od 500 do 5.000
-stanovnika, do 0,47 za naselja preko 50.000.
+**Stacking is the best of all.** The meta-model gives the most weight to footprints
+(coefficient 0.59), with 0.26 each for tiles and the multimodal model. The joint
+multimodal model (0.880) **did not beat its best single input** (0.905), which is a finding
+rather than a training bug. At the municipality level R²log is 0.815, or 0.861 without the
+two largest cities, and the error grows with settlement size: medAPE is 0.16 for
+settlements of 500 to 5,000 inhabitants and rises to 0.47 above 50,000.
 
-### Raster ne nosi ništa preko brojača
+### The raster carries nothing beyond the counts
 
-Na preseku od 912 naselja, iz predatog pokretanja: tabelarni model `0.906`, GBM `0.903`,
-**raster (ResNet nad 2 kanala) `0.669`**. Prostorni raspored zgrada ne dodaje informaciju
-preko golih brojača, pa je 2b izostavljen iz fuzije.
+On 912 common settlements, from the submitted run: tabular model `0.906`, GBM `0.903`,
+**raster (ResNet on 2 channels) `0.669`**. The spatial layout of buildings adds no
+information beyond the plain counts, so 2b is left out of the fusion.
 
-> Nisu u `metrike_po_pristupu.csv`: ćelija koja ih računa proširena je uz pristup 2c,
-> pa čeka da sveska 03 ponovo prođe do kraja.
+> Not in `metrike_po_pristupu.csv`: the cell that computes these was extended for
+> approach 2c, so they wait for notebook 03 to run to the end again.
 
-### TabFM naspram MLP-a i GBM-a, svih 4.720 naselja
+### TabFM against the MLP and GBM, all 4,720 settlements
 
-Isti foldovi, isti atributi, razlika je samo u modelu:
+Same folds, same features, only the model differs:
 
-| Model | R²log | medAPE | wMAPE | bias | opština R²log |
+| Model | R²log | medAPE | wMAPE | bias | municipality R²log |
 |---|---|---|---|---|---|
 | MLP | `0.875` | 0.29 | **0.34** | 0.86 | 0.84 |
 | GBM | `0.862` | 0.29 | **0.35** | 0.87 | 0.86 |
 | **TabFM** | `0.877` | 0.26 | **0.21** | 0.94 | 0.92 |
 
-Po R²log se skoro ništa ne menja. **Razlika je u agregatnim metrikama**: wMAPE pada sa
-0,34 na 0,21, bias sa 0,86 na 0,94, opštinski R²log ide sa 0,84 na 0,92. Kod MLP-a i
-GBM-a se greška na velikim naseljima skuplja u zbiru, a TabFM se sa njima snalazi bolje,
-pa je to za procenu zbira važniji nalaz od samog R². Nad sirovim atributima, bez `log1p`,
-daje isti R²log: preprocesiranje koje ostalim modelima treba TabFM radi sam.
+R²log barely changes. **The difference is in the aggregate metrics**: wMAPE falls from 0.34
+to 0.21, the bias rises from 0.86 to 0.94, and the municipality R²log goes from 0.84 to
+0.92. With the MLP and GBM the error on large settlements accumulates in the total, while
+TabFM handles them better, which matters more for estimating totals than R² itself. On the
+raw features, without `log1p`, TabFM gives the same R²log: it does on its own the
+preprocessing the other models need.
 
-Post-hoc kalibracija skoro ništa ne menja, jer su nagibi na log-log skali već blizu 1
-(1,00 do 1,08), pa je ostala kao provera a ne kao ispravka.
+Post-hoc calibration changes almost nothing, because the slopes on the log-log scale are
+already close to 1 (1.00 to 1.08), so it stays as a check rather than a correction.
 
-## Izvori podataka
+## Data sources
 
-| Uloga | Izvor |
+| Role | Source |
 |---|---|
-| Snimci (ulaz) | Sentinel-2 L2A, Copernicus Data Space / openEO (https://dataspace.copernicus.eu) |
-| Geometrija naselja | Registar prostornih jedinica, GeoSrbija (https://download.geosrbija.rs) |
-| Broj stanovnika (labela) | Popis 2022, RZS (https://popis2022.stat.gov.rs/sr-latn/popisni-podaci-eksel-tabele/) |
-| Otisci zgrada | Overture Maps (https://docs.overturemaps.org/guides/buildings/) |
+| Imagery (input) | Sentinel-2 L2A, Copernicus Data Space / openEO (https://dataspace.copernicus.eu) |
+| Settlement geometry | Register of Spatial Units, GeoSrbija (https://download.geosrbija.rs) |
+| Population (label) | 2022 Census, Statistical Office of the Republic of Serbia (https://popis2022.stat.gov.rs/sr-latn/popisni-podaci-eksel-tabele/) |
+| Building footprints | Overture Maps (https://docs.overturemaps.org/guides/buildings/) |
 
-Polazna referenca: Yeh et al., *Using publicly available satellite imagery and deep
+Starting reference: Yeh et al., *Using publicly available satellite imagery and deep
 learning to understand economic well-being in Africa*, Nature Communications (2020).
 
-## Pokretanje
+## Running
 
-Skripte su paket, pa se pokreću iz korena repoa sa `-m`. Redosled nije proizvoljan, svaki
-korak čita izlaz nekog ranijeg:
+The scripts form a package, so they run from the repository root with `-m`. The order is
+not arbitrary, since each step reads the output of an earlier one:
 
 ```
 pip install -r requirements.txt
-python -m scripts.preprocessing.build_labels        # RZS popis .xlsx + geometrija -> naselje_pop_final.csv
-python -m scripts.preprocessing.make_dataset_table  # master tabela (centroid, okrug, area) -> naselje_table.parquet
-python -m scripts.footprint.per_naselje             # Overture otisci -> 14 atributa po naselju (pristup 2)
-python -m scripts.sentinel.cutouts subset           # openEO: kompozit po okrugu -> 1 isecak po naselju
-python -m scripts.footprint.rasters                 # otisci -> 2-kanalni rasteri (pristup 2b)
-python -m scripts.sentinel.tiles                    # kompoziti -> plocice 2.24 km (pristup 1)
+python -m scripts.preprocessing.build_labels        # census .xlsx + geometry -> naselje_pop_final.csv
+python -m scripts.preprocessing.make_dataset_table  # master table (centroid, district, area) -> naselje_table.parquet
+python -m scripts.footprint.per_naselje             # Overture footprints -> 14 features per settlement (approach 2)
+python -m scripts.sentinel.cutouts subset           # openEO: composite per district -> 1 crop per settlement
+python -m scripts.footprint.rasters                 # footprints -> 2-channel rasters (approach 2b)
+python -m scripts.sentinel.tiles                    # composites -> 2.24 km tiles (approach 1)
 ```
 
-`footprint.per_naselje` i `sentinel.cutouts` mogu paralelno, a `footprint.rasters` i
-`sentinel.tiles` traže oba prethodna koraka. Van pipeline-a stoje još dve skripte:
-`scripts.footprint.coverage` proverava pokrivenost Overture otiscima na uzorku sela, jer
-bi retki otisci značili nepouzdan signal baš tamo gde je populacija najmanja, a
-`scripts.report` vadi grafove i tabelu metrika iz izvršenih svesaka.
+`footprint.per_naselje` and `sentinel.cutouts` can run in parallel, while
+`footprint.rasters` and `sentinel.tiles` need both. Two more scripts sit outside the
+pipeline: `scripts.footprint.coverage` checks Overture footprint coverage on a sample of
+villages, because sparse footprints would make the signal unreliable exactly where the
+population is smallest, and `scripts.report` extracts the plots and the metrics table from
+the executed notebooks.
 
-Trening je išao na **Databricks-u**: gotov `data/` se prenese na UC Volume, pa se otvori
-sveska i `Run all`. Katalog, šema i MLflow eksperiment zavise od radnog prostora, pa se
-zadaju kroz `POPULACIJA_VOLUME` i `POPULACIJA_MLFLOW_EXPERIMENT`, a sve putanje stoje u
-[`scripts/config.py`](scripts/config.py). Za fuziju prvo idu trenirački notebooci, svaki
-snimi `oof_<pristup>.parquet`, pa `05_fusion_train`, koji uzima svaki OOF parquet koji
-zatekne. GBM i TabFM ostaju van fuzije jer bi nad istim atributima ulazi meta-modela bili
-gotovo kolinearni.
+Training ran on **Databricks**: the finished `data/` is uploaded to a UC Volume, then a
+notebook is opened and run with `Run all`. The catalog, schema and MLflow experiment
+depend on the workspace, so they are set through `POPULACIJA_VOLUME` and
+`POPULACIJA_MLFLOW_EXPERIMENT`, and all paths are in
+[`scripts/config.py`](scripts/config.py). For the fusion the training notebooks run first,
+each saving `oof_<approach>.parquet`, and then `05_fusion_train`, which picks up every OOF
+parquet it finds. GBM and TabFM stay out of the fusion, because on the same features the
+inputs of the meta-model would be almost collinear.
 
-Lokalno, bez `/databricks` na disku, `core.environment` prelazi na `out/` i `mlruns/`.
-Trening celog skupa nema smisla bez GPU-a, pa se lokalno pokreću `01_eda` i
-`05_fusion_train`. TabFM skida težine sa Hugging Face-a (`google/tabfm-1.0.0-pytorch`)
-bez naloga i tokena, pod licencom `tabfm-non-commercial-v1.0`, i traži Python >= 3.11.
-`data/`, `out/`, `mlruns/`, težine i OOF parquet ne idu u git, regenerišu se pokretanjem
-i ostaju uz MLflow run kao artefakti.
+Locally, without `/databricks` on disk, `core.environment` falls back to `out/` and
+`mlruns/`. Training on the full dataset makes no sense without a GPU, so locally only
+`01_eda` and `05_fusion_train` are run. TabFM downloads its weights from Hugging Face
+(`google/tabfm-1.0.0-pytorch`) without an account or token, under the
+`tabfm-non-commercial-v1.0` licence, and requires Python >= 3.11. `data/`, `out/`,
+`mlruns/`, the weights and the OOF parquet files are not in git; they are regenerated by
+running and kept with the MLflow run as artifacts.
+
+Some file and column names are in Serbian: *naselje* is a settlement, *opština* a
+municipality, *okrug* a district, *pristup* an approach and *popis* the census.
