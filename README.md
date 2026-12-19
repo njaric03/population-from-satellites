@@ -1,8 +1,8 @@
 # Population of settlements from buildings and satellites
 
 How many people live in a settlement, estimated only from what is visible from above, and
-checked against the census in Serbia (4,720 settlements), Croatia and four states of
-Mexico. Team: Nikola Jarić and Aleksandar Zdravković.
+checked against the census in Serbia (4,720 settlements), Croatia and Mexico
+(49,948 localities). Team: Nikola Jarić and Aleksandar Zdravković.
 
 It started as a Deep Learning course project in September 2026
 ([docs/course-project.md](docs/course-project.md)). The question is now **where and why
@@ -56,15 +56,17 @@ The further a Serbian settlement fell, the more it is overestimated (green). GHS
 (orange) does the same; WorldPop (blue) is flat only because it is fitted to the 2022
 census.
 
-| Boosting, footprints only | Serbia | Mexico, 4 states | Croatia |
+| Boosting, footprints only | Serbia | Mexico | Croatia |
 |---|---|---|---|
-| medAPE | 30.0% / 32.2% | 31.5% / 34.7% | 29.5% / 31.9% |
+| medAPE | 30.0% / 32.2% | 30.7% / 32.1% | 29.5% / 31.9% |
 | Ratio in the worst bin | 1.49 / 1.40 | 1.76 / 1.81 | 1.68 / 1.69 |
-| Emptying minus stable, under 100 inhabitants | 0.40 (0.20 to 0.62) | 0.54 (0.32 to 0.84) | 0.46 (0.35 to 0.60) |
+| Emptying minus stable, under 100 inhabitants | 0.40 (0.20 to 0.62) | 0.64 (0.52 to 0.77) | 0.46 (0.35 to 0.60) |
 
 Most emptying settlements are tiny, so part of the effect is size, but it stays within
-the same size class. Mexico is the strongest and not only tiny places; in Croatia almost
-all emptying settlements are under 100 inhabitants. North Macedonia was tried and does
+the same size class. Mexico is the strongest and not only tiny places: the gap is still
+0.23 to 0.40 in the classes from 100 to 5,000 inhabitants, and 17 of the 20 states with
+enough emptying localities show it. In Croatia almost all emptying settlements are under
+100 inhabitants. North Macedonia was tried and does
 not count (55% error, effect gone after the size control).
 
 ### 2. What reduces it (Serbia, TabPFN, no census input)
@@ -135,7 +137,6 @@ Rerun and check:
 
 Open:
 
-- [ ] Mexico, the whole country (in progress).
 - [ ] TabPFN and the occupancy signals outside Serbia.
 - [ ] Leave one country out: train on two, test on the third.
 - [ ] Tower blocks: open building height products (3D-GloBFP, GlobalBuildingAtlas).
