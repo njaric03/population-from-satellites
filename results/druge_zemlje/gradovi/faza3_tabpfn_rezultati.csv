@@ -1,0 +1,17 @@
+zemlja,protokol,varijanta,zbir_gradovi_prosek,zbir_gradovi_sd,medape_sve_prosek,medape_sve_sd,n_semena
+HR,opstina,A_sama,0.75238,0.04733,0.26296,0.00141,5
+HR,opstina,B_plus_sused,0.95897,0.02923,0.26939,0.00145,5
+HR,opstina,C_kontrola_sela,0.79124,0.06108,0.27057,0.00151,5
+HR,opstina,D_plus_gradovi_suseda,0.95137,0.02116,0.26290,0.00096,5
+HR,visa,A_sama,0.82081,0.09794,0.29529,0.00492,5
+HR,visa,B_plus_sused,0.96559,0.01300,0.29839,0.00329,5
+HR,visa,C_kontrola_sela,0.85611,0.09912,0.29904,0.00371,5
+HR,visa,D_plus_gradovi_suseda,0.95967,0.03094,0.29607,0.00566,5
+RS,opstina,A_sama,0.90506,0.02396,0.26064,0.00220,5
+RS,opstina,B_plus_sused,0.84694,0.01396,0.26719,0.00260,5
+RS,opstina,C_kontrola_sela,0.87962,0.02624,0.26796,0.00237,5
+RS,opstina,D_plus_gradovi_suseda,0.86545,0.01166,0.25965,0.00217,5
+RS,visa,A_sama,0.74197,0.05401,0.28906,0.00535,5
+RS,visa,B_plus_sused,0.76326,0.00533,0.28896,0.00250,5
+RS,visa,C_kontrola_sela,0.72414,0.03988,0.28988,0.00242,5
+RS,visa,D_plus_gradovi_suseda,0.77449,0.01132,0.28903,0.00499,5

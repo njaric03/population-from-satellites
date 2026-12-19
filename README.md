@@ -6,6 +6,20 @@ settlements in Serbia (excluding Kosovo and Metohija) from publicly available re
 sensing data, and the estimates are compared with the official 2022 census. Team: Nikola
 Jarić and Aleksandar Zdravković.
 
+**After the course project.** The course version (September 2026) is everything up to and
+including [Results](#results) and is unchanged. Nikola later continued with one question:
+where and why does the footprint model go wrong. What was added:
+
+- a fix in the labels (the settlement Gradska in Crna Trava was skipped, the census total
+  is 6,647,003) and tables from the earlier censuses, 1948 to 2011;
+- a comparison with WorldPop and GHS-POP per settlement;
+- the main finding, [the model overestimates settlements that are emptying](#depopulation-bias-and-what-a-prior-census-is-worth),
+  with what GHSL, night lights, NDVI per building and AlphaEarth embeddings do about it;
+- what buildings and satellites are worth when an old census is available (almost nothing);
+- tuned boosting models and seven tabular foundation models on the same protocol;
+- [the same test in Mexico and Croatia, and why large cities fail](#other-countries-and-large-cities);
+- [what is left to do](#future-work).
+
 ```mermaid
 flowchart LR
   S["Sentinel-2 L2A<br/>openEO"] --> P1["1 · 2.24 km tiles<br/>ResNet-18, loss on the sum"]
@@ -190,9 +204,8 @@ Kumo agrees within 0.3 points on every row. What the table does and does not say
 - **Annual night lights from EOG** (VNL 2014, 2021, 2022) are worth 1 to 1.5 points on
   top of footprints and nothing on top of GHSL observed.
 
-The foundation model runs were made outside this package and their scripts are not in the
-repository yet; the tables are in `fm_*.csv`, `gbm_alphaearth_zgrade.csv` and
-`nocna_svetla_eog.csv`.
+The foundation model runs were made outside this package (scripts in `scripts/tabfm/`);
+the tables are in `fm_*.csv`, `gbm_alphaearth_zgrade.csv` and `nocna_svetla_eog.csv`.
 
 Gridded products were compared as baselines, not used as inputs. WorldPop Global2 R2025A
 is fitted to the 2022 census in Serbia (R²log 0.999), so it is not an independent
@@ -217,10 +230,87 @@ give 8%. The overestimate of shrinking settlements stays at 1.23 to 1.28 even wi
 census, and the error is concentrated in the smallest settlements (25% under 100
 inhabitants, 3.4% above 5,000).
 
+## Other countries and large cities
+
+The footprint model and protocol were repeated outside Serbia with the same 14 features
+(Overture release 2026-12-16.0), boosting on log population, grouped folds at two levels
+and 5 seeds. Scripts are in `scripts/other_countries/`, tables in
+[`results/druge_zemlje/`](results/druge_zemlje/).
+
+| | Serbia | Mexico, 4 states | Croatia |
+|---|---|---|---|
+| Units | 4,720 settlements | 9,187 localities with polygons | 6,728 settlements |
+| Census, prior censuses | 2022; 2011, 2002 | 2020; 2010, 2000 | 2021; 2011, 2001 |
+| medAPE, footprints only | 30.0% / 32.2% | 31.5% / 34.7% | 29.5% / 31.9% |
+| Ratio in the worst bin of the prior trend | 1.49 / 1.40 | 1.76 / 1.81 | 1.68 / 1.69 |
+| Gap shrinking minus stable, under 100 inhabitants | 0.40 (0.20 to 0.62) | 0.54 (0.32 to 0.84) | 0.46 (0.35 to 0.60) |
+| Coefficient on the rank of the prior trend, size controls | | -0.33 / -0.38 | -0.11 / -0.13 |
+
+The overestimate of shrinking settlements repeats in both. In Mexico (Zacatecas, Durango,
+Michoacán, Oaxaca; INEGI ITER and Marco Geoestadístico) it is stronger and is not confined
+to tiny places: the median locality in the worst bin has 312 inhabitants and the gap holds
+up to the class of 500 to 1,000. In Croatia (DZS) it is weaker once size is controlled,
+because almost all shrinking settlements are under 100 inhabitants, and it does not change
+without the counties hit by the 2020 earthquakes. North Macedonia was tried and is not
+counted as a confirmation: 194 settlements have no Overture building, the error is 55%,
+and the effect does not survive the size control (p = 0.20).
+
+**Large cities fail for two separate reasons.** Sum of predicted over census population
+for settlements above 50,000, by municipality / by district or county:
+
+| Training rows | Serbia, 25 cities | Croatia, 7 cities |
+|---|---|---|
+| Boosting, own country | 0.63 / 0.55 | 0.25 / 0.24 |
+| Boosting, + cities of the other country | 0.67 / 0.62 | 0.57 / 0.54 |
+| Boosting, control: + the same number of villages | 0.51 / 0.45 | 0.19 / 0.20 |
+| TabPFN, own country | 0.91 / 0.74 | 0.75 / 0.82 |
+| TabPFN, + cities of the other country | 0.87 / 0.77 | 0.95 / 0.96 |
+| TabPFN, control: + villages | 0.88 / 0.72 | 0.79 / 0.86 |
+
+- **Extrapolation.** Trees cannot predict above the largest value they have seen: Zagreb,
+  one settlement of 664,000, gets 0.04 from boosting and 0.70 to 0.84 from TabPFN. Cities
+  from the neighbouring country help Croatia a lot and Serbia not reliably (the rule set
+  in advance, 5 points on both protocols, was not met for Serbia with either model).
+- **How the census unit is cut.** With boosting, Zagreb as 17 city districts gets 0.44 to
+  0.52 instead of 0.13, and Belgrade merged from its 10 census parts into one row of 1.2
+  million gets 0.05 instead of 0.35 to 0.53. The same city, the same buildings.
+- **Density that footprints do not see.** Districts of tower blocks stay at about 0.3 to
+  0.4 whatever is added: Novi Beograd, Novi Zagreb - istok, Trešnjevka - jug.
+- **Uncertainty.** The 10% to 90% interval of TabPFN covers about 90% of Serbian cities
+  when folds are by municipality and 62% to 72% when they are by district, that is, when
+  Belgrade is entirely out of the context.
+
+The foundation model scripts are in `scripts/tabfm/`. They were run on a local GPU from
+their own folder, next to copies of the reference table and protocol, so they are kept as
+a record of what was run rather than as part of the package.
+
 Rasters are read from `data/rasteri/` and outputs go to `data/signals/`; both can be
 redirected with the `POPULACIJA_SIGNALS_*` variables in
 [`scripts/config.py`](scripts/config.py). Each script is run as a module, for example
 `python -m scripts.signals.census_update`.
+
+## Future work
+
+- **Mexico is only half done.** Four states out of 32 and only the depopulation test with
+  footprints. The whole country, the occupancy signals (GHSL observed, AlphaEarth on
+  building pixels) and the city test were not run there.
+- **More neighbours.** Romania (villages are points, polygons only for communes), Hungary
+  (no earlier census per settlement found) and Bulgaria (the statistical office blocks
+  automated requests) were looked at and left out. Croatia has no dwellings by occupancy
+  per settlement, so there is no upper bound there.
+- **Leave one country out.** Train on two countries and test on the third, instead of only
+  adding rows from a neighbour.
+- **Tower blocks.** Footprints carry no height and nothing tried so far fixes Novi Beograd
+  or Novi Zagreb. Open building-height products (3D-GloBFP, GlobalBuildingAtlas) were not
+  tested.
+- **Units of similar size.** The Zagreb and Belgrade experiment suggests comparing and
+  training on units of similar size, for example city districts everywhere. Split, Rijeka
+  and Osijek were not split.
+- **Larger context for foundation models.** Everything ran on one 6 GB card, which caps
+  the context at about 11,000 rows; the joint table of three countries does not fit.
+- **Foundation models outside Serbia.** In Mexico and Croatia the depopulation test was
+  run with boosting only.
+- The notebooks still show the output of the September run.
 
 ## Data sources
 
@@ -235,6 +325,9 @@ redirected with the `POPULACIJA_SIGNALS_*` variables in
 | Satellite embeddings | AlphaEarth Foundations annual embeddings 2018 and 2022, Source Cooperative `tge-labs/aef` (CC BY 4.0) |
 | Earlier censuses, dwellings | Statistical Office of the Republic of Serbia, comparative tables 1948-2022 |
 | Gridded baselines | GHS-POP R2023A, WorldPop Global2 R2025A |
+| Mexico | INEGI, ITER 2000, 2010, 2020 and Marco Geoestadístico 2020 (https://www.inegi.org.mx) |
+| Croatia | DZS censuses 2001, 2011, 2021 by settlement (https://dzs.gov.hr); Zagreb city districts, data.zagreb.hr |
+| North Macedonia | State Statistical Office, censuses 2002 and 2021 (https://www.stat.gov.mk) |
 
 Starting reference: Yeh et al., *Using publicly available satellite imagery and deep
 learning to understand economic well-being in Africa*, Nature Communications (2020).
