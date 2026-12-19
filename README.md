@@ -151,6 +151,49 @@ Three caveats that were measured rather than assumed:
   Overture buildings that Sentinel-derived built-up layers miss does not explain the
   residual once size is fixed (5.1 million buildings checked).
 
+**Foundation models and AlphaEarth on building pixels.** The same protocol without any
+census input, with tabular foundation models run on a single RTX 2060 (TabPFN 3.5, Kumo,
+TabICL; 5 seeds) and the 2022 AlphaEarth annual embedding (64 dimensions, 10 m) averaged
+only over pixels that contain an Overture building. "Physics" is eight hand-made columns:
+centroid, terrain elevation, Sentinel-2 NDVI of roofs and yards, and GHSL building height.
+TabPFN, median absolute percentage error by municipality / district:
+
+| Inputs, no census | medAPE | Ratio in the worst bin |
+|---|---|---|
+| Footprints (boosting, for reference) | 30.0% / 32.2% | 1.49 / 1.40 |
+| Footprints | 26.1% / 29.0% | 1.41 / 1.34 |
+| Footprints + centroid | 22.1% / 27.5% | 1.23 / 1.31 |
+| Footprints + centroid + 64 columns of noise | 22.1% / 27.1% | 1.23 / 1.27 |
+| Footprints + AlphaEarth, mean over the whole polygon | 21.2% / 25.2% | 1.27 / 1.32 |
+| Footprints + AlphaEarth, mean over building pixels | 17.7% / 20.6% | 1.12 / 1.09 |
+| Footprints + physics | 19.3% / 23.3% | 1.16 / 1.15 |
+| Footprints + physics + AlphaEarth on buildings | 17.1% / 19.5% | 1.10 / 1.05 |
+| Footprints + GHSL observed 2018 + physics | 18.5% / 21.3% | 1.16 / 1.14 |
+| Footprints + GHSL observed 2018 + physics + AlphaEarth on buildings | 16.6% / 18.9% | 1.08 / 1.08 |
+
+Kumo agrees within 0.3 points on every row. What the table does and does not say:
+
+- **Where the embedding is read matters more than the embedding.** The polygon mean is
+  mostly geography; the mean over building pixels is worth 3.5 to 4.6 points more.
+- **Hand-made physics gets most of the way.** With boosting, footprints plus the eight
+  physics columns match footprints plus AlphaEarth (22.7% / 25.6% against 23.3% / 25.6%),
+  and AlphaEarth on top of GHSL and physics adds about 1 point. With foundation models it
+  still adds 1.7 to 4.5 points, in every seed.
+- **The overestimate of shrinking settlements falls from about 40% to about 10% and most
+  of that survives the size control.** Within the class under 100 inhabitants the gap
+  between shrinking and stable settlements goes from 0.42 (0.22 to 0.62) to 0.13 (0.01 to
+  0.26) by municipality, and from 0.31 to 0.06 by district. AlphaEarth on top of physics
+  does not narrow it further (0.22 against 0.19): any signal about the state of the
+  building and its surroundings does the job, the embedding mainly buys accuracy.
+- **The change of the embedding from 2018 to 2022 carries nothing** (-0.15 / +0.02 points),
+  and with the 2011 census as input all of these signals are worth 0.1 to 0.5 points.
+- **Annual night lights from EOG** (VNL 2014, 2021, 2022) are worth 1 to 1.5 points on
+  top of footprints and nothing on top of GHSL observed.
+
+The foundation model runs were made outside this package and their scripts are not in the
+repository yet; the tables are in `fm_*.csv`, `gbm_alphaearth_zgrade.csv` and
+`nocna_svetla_eog.csv`.
+
 Gridded products were compared as baselines, not used as inputs. WorldPop Global2 R2025A
 is fitted to the 2022 census in Serbia (R²log 0.999), so it is not an independent
 baseline. GHS-POP R2023A rests on the 2011 census and overestimates the worst bin by 1.85.
@@ -188,7 +231,8 @@ redirected with the `POPULACIJA_SIGNALS_*` variables in
 | Population (label) | 2022 Census, Statistical Office of the Republic of Serbia (https://popis2022.stat.gov.rs/sr-latn/popisni-podaci-eksel-tabele/) |
 | Building footprints | Overture Maps (https://docs.overturemaps.org/guides/buildings/) |
 | Built-up surface, volume, height | GHSL R2023A, JRC (https://human-settlement.emergence.jrc.ec.europa.eu) |
-| Night lights | VIIRS and DMSP covariates, WorldPop (https://www.worldpop.org) |
+| Night lights | VIIRS and DMSP covariates, WorldPop (https://www.worldpop.org); annual VNL V2.1 and V2.2, Earth Observation Group (https://eogdata.mines.edu) |
+| Satellite embeddings | AlphaEarth Foundations annual embeddings 2018 and 2022, Source Cooperative `tge-labs/aef` (CC BY 4.0) |
 | Earlier censuses, dwellings | Statistical Office of the Republic of Serbia, comparative tables 1948-2022 |
 | Gridded baselines | GHS-POP R2023A, WorldPop Global2 R2025A |
 
