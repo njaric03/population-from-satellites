@@ -17,8 +17,9 @@ RUCNI_CROSSWALK = {
     ("ПРОКУПЉЕ", "БУКОЛОРАМ"):            "БУКУЛОРАМ",      # О umesto У
 }
 
-# RPJ jedinica koja nema popisni par (artefakt registra) - ostaje nespojena
-BEZ_POPISA = {("ЦРНА ТРАВА", "ГРАДСКА")}
+# Zvanicni broj stanovnika Srbije (bez KiM) po Popisu 2022. Uz crosswalk se spajaju
+# sva 4721 RPJ naselja, pa zbir labela mora da bude tacno ovaj.
+ZVANICNI_ZBIR = 6_647_003
 
 
 def n_strip(s) -> str:
@@ -33,25 +34,29 @@ def n_plain(s) -> str:
     return re.sub(r"\s+", " ", str(s).upper().replace("\n", " ")).strip()
 
 
-def load_rzs() -> pd.DataFrame:
-    # Popis 2022 (.xlsx) -> (opstina, naselje, pop, k_op, k_na). Tabela nema sifre;
-    # hijerarhija je u uvlacenju celije, indent 2 = opstina, indent 4 = naselje.
-    # "Градска"/"Остала" su medjuzbirovi.
-    ws = openpyxl.load_workbook(config.RZS_XLSX, data_only=True)["Sheet1"]
-    rows, cur = [], None
+def walk_naselja(ws):
+    # RZS tabela -> (red, opstina, naselje) za svaki red naselja. Tabele nemaju sifre;
+    # hijerarhija je u uvlacenju celije u koloni A: indent 2 = opstina (i oblast, koju
+    # prepise sledeca opstina), indent 4 = naselje, indent 1 = medjuzbirovi
+    # "Градска"/"Остала". Medjuzbirovi se preskacu po uvlacenju a ne po imenu, jer
+    # postoji i pravo naselje Градска (opstina Црна Трава).
+    cur = None
     for r in range(1, ws.max_row + 1):
         a = ws.cell(r, 1)
-        ime = a.value
-        if not ime or not str(ime).strip():
+        if not a.value or not str(a.value).strip():
             continue
-        nm = str(ime).split("\n")[0].strip()
-        if nm in ("Градска", "Остала"):
-            continue
+        nm = str(a.value).split("\n")[0].strip()
         ind = a.alignment.indent or 0
         if ind == 2:
             cur = nm
         elif ind == 4:
-            rows.append((cur, nm, ws.cell(r, 3).value))
+            yield r, cur, nm
+
+
+def load_rzs() -> pd.DataFrame:
+    # Popis 2022 (.xlsx) -> (opstina, naselje, pop, k_op, k_na).
+    ws = openpyxl.load_workbook(config.RZS_XLSX, data_only=True)["Sheet1"]
+    rows = [(op, na, ws.cell(r, 3).value) for r, op, na in walk_naselja(ws)]
 
     rzs = pd.DataFrame(rows, columns=["opstina", "naselje", "pop"])
     rzs["pop"] = pd.to_numeric(rzs["pop"].mask(rzs["pop"] == "-", 0), errors="coerce")
@@ -121,15 +126,16 @@ def main() -> None:
 
     nespojeni = g[g["pop"].isna()]
     if len(nespojeni):
-        neocekivani = [t for t in zip(nespojeni.k_op, nespojeni.k_na) if t not in BEZ_POPISA]
-        print("nespojeno:", len(nespojeni), "| od toga neocekivano:", len(neocekivani))
+        print("nespojeno:", len(nespojeni))
         print(nespojeni[["opstina_ime", "naselje_ime"]].to_string(index=False))
 
     out = g[g["pop"].notna()][
         ["naselje_maticni_broj", "naselje_ime", "opstina_ime", "pop", "stage"]].copy()
     out["pop"] = out["pop"].astype(int)
     out.to_csv(config.NASELJE_POP, index=False, encoding="utf-8-sig")
-    print("WROTE naselje_pop_final.csv | pop sum:", int(out["pop"].sum()),
+    zbir = int(out["pop"].sum())
+    slaze = "slaze se" if zbir == ZVANICNI_ZBIR else "NE SLAZE SE"
+    print(f"WROTE naselje_pop_final.csv | pop sum: {zbir} (zvanicno {ZVANICNI_ZBIR}, {slaze})",
           "| zeros:", int((out["pop"] == 0).sum()))
 
 
