@@ -6,20 +6,21 @@ import sys, glob
 import numpy as np, pandas as pd, geopandas as gpd, pyarrow.parquet as pq, pyogrio, shapely
 from scipy.spatial import cKDTree
 
-MG = "data/mexico/raw/mg"; OV = "data/mexico/raw/overture/st4"; OUT = "data/mexico/out"
+MG = "data/mexico/raw/mg"; import os
+OV = os.environ.get("OV", "data/mexico/raw/overture/st4"); OUT = os.environ.get("FOUT", "data/mexico/out")
 VELIKA, SUSED, R_POINT = 200, 50, 500
 
 def buildings(state):
+    if os.environ.get("PO_DRZAVI"):
+        t = pq.read_table(f"{os.environ['PO_DRZAVI']}/{state}.parquet").to_pandas()
+        return gpd.GeoDataFrame({"id": t.id.values}, geometry=shapely.from_wkb(t.geometry.values), crs=4326)
     parts = []
     for f in glob.glob(f"{OV}/*.parquet"):
-        pf = pq.ParquetFile(f) if __import__("os").path.getsize(f) else None
-        if pf is None: continue
-        t = pf.read(columns=["id", "geometry", "box"]).to_pandas()
-        t = t[t.box == state]
+        if not os.path.getsize(f): continue
+        t = pq.read_table(f, columns=["id", "geometry", "box"], filters=[("box", "=", state)]).to_pandas()
         if len(t): parts.append(t)
     t = pd.concat(parts, ignore_index=True).drop_duplicates("id")
-    g = gpd.GeoDataFrame({"id": t.id.values}, geometry=shapely.from_wkb(t.geometry.values), crs=4326)
-    return g
+    return gpd.GeoDataFrame({"id": t.id.values}, geometry=shapely.from_wkb(t.geometry.values), crs=4326)
 
 def attrs(g, crs):
     g = g.to_crs(crs)

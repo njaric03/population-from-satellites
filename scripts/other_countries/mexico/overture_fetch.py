@@ -65,29 +65,37 @@ def fetch_file(key, size, boxes, out):
         ext = (st[0].min, st[1].min, st[2].max, st[3].max)
         if any(inter(ext, b) for b in boxes.values()): keep.append(i)
     want = [j for p, j in names.items() if p.split(".")[0] in COLS]
-    tabs = []
+    n = 0; writer = None
     for i in keep:
         rg = md.row_group(i)
         for j in want:
             c = rg.column(j); start = c.data_page_offset
             if c.dictionary_page_offset is not None: start = min(start, c.dictionary_page_offset)
             f.fetch(start, start + c.total_compressed_size)
-        t = pq.ParquetFile(f).read_row_group(i, columns=COLS)
+        t = pq.ParquetFile(f).read_row_group(i, columns=COLS); f.chunks = []
         bb = t.column("bbox")
         cx = pc.divide(pc.add(pc.struct_field(bb,"xmin"), pc.struct_field(bb,"xmax")), 2)
         cy = pc.divide(pc.add(pc.struct_field(bb,"ymin"), pc.struct_field(bb,"ymax")), 2)
-        for name, (x0,y0,x1,y1) in boxes.items():
-            m = pc.and_(pc.and_(pc.greater_equal(cx,x0), pc.less_equal(cx,x1)),
-                        pc.and_(pc.greater_equal(cy,y0), pc.less_equal(cy,y1)))
-            tt = t.filter(m)
-            if tt.num_rows: tabs.append(tt.append_column("box", pa.array([name]*tt.num_rows)))
-    n = 0
-    if tabs:
-        t = pa.concat_tables(tabs); n = t.num_rows
-        pq.write_table(t, out.with_suffix(".part"), compression="zstd"); out.with_suffix(".part").rename(out)
+        # keep a building once, if its bbox centre is within NEAR_DEG of an ITER 2020 locality;
+        # "box" = state (ENTIDAD) of the nearest locality
+        d, ix = TREE.query(np.c_[cx.to_numpy(zero_copy_only=False), cy.to_numpy(zero_copy_only=False)], distance_upper_bound=NEAR_DEG)
+        ok = np.isfinite(d)
+        if ok.any():
+            tt = t.filter(pa.array(ok)).append_column("box", pa.array(ENT[ix[ok]]))
+            if writer is None: writer = pq.ParquetWriter(out.with_suffix(".part"), tt.schema, compression="zstd")
+            writer.write_table(tt); n += tt.num_rows
+        del t
+    if writer is not None:
+        writer.close(); out.with_suffix(".part").rename(out)
     else:
         out.write_bytes(b"")
     return {"key": key, "rg": md.num_row_groups, "kept": len(keep), "rows": n, "bytes": f.n_bytes}
+
+import numpy as np
+from scipy.spatial import cKDTree
+NEAR_DEG = float(__import__('os').environ.get('NEAR_DEG', '0.03'))
+_it = pd.read_parquet("data/mexico/out/iter_panel.parquet", columns=["ENTIDAD","lon","lat"])
+TREE = cKDTree(np.c_[_it.lon.values, _it.lat.values]); ENT = np.array([f"{e:02d}" for e in _it.ENTIDAD])
 
 if __name__ == "__main__":
     release = sys.argv[1]; boxes = json.loads(sys.argv[2]); tag = sys.argv[3]
@@ -96,7 +104,7 @@ if __name__ == "__main__":
     print(release, len(keys), "files", flush=True)
     t0, tot, log = time.time(), 0, []
     def job(ks): k, sz = ks; return fetch_file(k, sz, boxes, od / (Path(k).name.split("-c000")[0] + ".parquet"))
-    with ThreadPoolExecutor(12) as ex:
+    with ThreadPoolExecutor(int(__import__('os').environ.get('NT','4'))) as ex:
         for i, r in enumerate(ex.map(job, keys)):
             log.append(r); tot += r.get("bytes", 0)
             if i % 25 == 0: print(f"{i}/{len(keys)} {tot/1e9:.2f} GB {time.time()-t0:.0f}s", flush=True)

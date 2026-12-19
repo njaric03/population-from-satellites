@@ -6,7 +6,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.metrics import r2_score
 
 OUT = "data/mexico/out"
-STATES = sys.argv[1].split(",") if len(sys.argv) > 1 else ["32","10","16","20"]
+STATES = (sys.argv[1].split(",") if sys.argv[1] != "all" else [f"{i:02d}" for i in range(1, 33)]) if len(sys.argv) > 1 else ["32","10","16","20"]
 TAG = sys.argv[2] if len(sys.argv) > 2 else "st4"
 SEMENA = [0,1,2,3,4]
 CFG = {"max_iter": 400, "learning_rate": 0.05, "max_depth": 6, "l2_regularization": 1.0}
@@ -21,7 +21,8 @@ SIZE_LABELS = ["<100","100-250","250-500","500-1000","1000-5000",">5000"]
 DEP_CUT, STABLE_CUT, N_BOOT = -0.30, -0.10, 2000
 
 def load(geoms):
-    f = pd.concat([pd.read_parquet(f"{OUT}/feat_{s}.parquet") for s in STATES], ignore_index=True)
+    import os; FD = os.environ.get("FEAT", OUT)
+    f = pd.concat([pd.read_parquet(f"{FD}/feat_{s}.parquet") for s in STATES], ignore_index=True)
     f = f[f.geom.isin(geoms)]
     p = pd.read_parquet(f"{OUT}/iter_panel.parquet")
     t = f.merge(p, on="key", how="inner", validate="one_to_one")
@@ -83,7 +84,9 @@ def size_tables(d, pred, est, prot, rng):
     g0["log_ratio"] = np.log(g0.ratio); g0["log_pop_2010"] = np.log(g0.pop_2010)
     g0["log_n_buildings"] = np.log(g0.raw_n_buildings.clip(lower=1)); g0["log_area"] = np.log(g0.raw_area_km2)
     ctrls = ["log_pop_2010","log_n_buildings","log_area"]
-    for ch in ("change_2000_2010","change_2010_2020"):
+    g0["rank_2000_2010"] = g0.change_2000_2010.rank(pct=True); g0["rank_2010_2020"] = g0.change_2010_2020.rank(pct=True)
+    g0["clip_2000_2010"] = g0.change_2000_2010.clip(-0.6, 1.0)
+    for ch in ("rank_2000_2010","clip_2000_2010","change_2000_2010","rank_2010_2020"):
         for ctrl in (False, True):
             x = [ch] + (ctrls if ctrl else [])
             g = g0.dropna(subset=x+["log_ratio"]); g = g[np.isfinite(g[x]).all(axis=1)]
@@ -150,4 +153,4 @@ def run(geoms, name):
 
 if __name__ == "__main__":
     run(["polygon"], "polygon")
-    run(["polygon","point"], "polygon_point")
+    if len(sys.argv) <= 3: run(["polygon","point"], "polygon_point")
