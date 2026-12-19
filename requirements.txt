@@ -32,3 +32,12 @@ openeo>=0.30             # Sentinel-2 iseci preko Copernicus Data Space
 # --- notebooci ---
 jupyter>=1.0
 lxml>=5.0                # pandas.read_html: tabele metrika iz .ipynb izlaza (scripts/report)
+
+# --- analiza depopulacije (scripts/signals, scripts/baselines) ---
+exactextract>=0.2        # zonalne statistike rastera po poligonu naselja
+requests>=2.31           # preuzimanje GHSL, WorldPop i Sentinel-2 COG fajlova
+statsmodels>=0.14        # OLS sa kontrolom velicine naselja
+catboost>=1.2
+xgboost>=2.0
+lightgbm>=4.3
+optuna>=3.6              # podesavanje GBM-ova (signals/tuned_gbm)
