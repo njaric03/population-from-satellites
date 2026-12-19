@@ -65,7 +65,8 @@ census.
 Most emptying settlements are tiny, so part of the effect is size, but it stays within
 the same size class. Mexico is the strongest and not only tiny places: the gap is still
 0.23 to 0.40 in the classes from 100 to 5,000 inhabitants, and 17 of the 20 states with
-enough emptying localities show it. In Croatia almost all emptying settlements are under
+enough emptying localities show it (only localities with polygons; with the 189,000
+point-only localities, mostly tiny, it does not survive the size control). In Croatia almost all emptying settlements are under
 100 inhabitants. North Macedonia was tried and does
 not count (55% error, effect gone after the size control).
 
