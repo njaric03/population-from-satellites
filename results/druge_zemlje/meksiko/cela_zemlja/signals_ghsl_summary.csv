@@ -1,0 +1,9 @@
+,,r2_log,r2_log,medape,medape,worst_bin,worst_bin
+,,mean,std,mean,std,mean,std
+model,protocol,,,,,,
+footprints,municipality,0.7846,0.0004,0.3071,0.001,1.7485,0.0098
+fp+ghsl_obs,municipality,0.7895,0.0003,0.3061,0.0009,1.7606,0.018
+fp+noise6,municipality,0.7832,0.0006,0.3085,0.0011,1.7648,0.0173
+footprints,state,0.7725,0.0011,0.3215,0.0023,1.7966,0.0213
+fp+ghsl_obs,state,0.7747,0.0019,0.3213,0.0025,1.8138,0.0397
+fp+noise6,state,0.7719,0.0012,0.3222,0.0019,1.8051,0.0162

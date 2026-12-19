@@ -82,6 +82,14 @@ not count (55% error, effect gone after the size control).
 Any signal about the state of the building does most of the work; AlphaEarth mainly adds
 accuracy. Details: [docs/signals-and-models.md](docs/signals-and-models.md).
 
+In Mexico the signals do much less (boosting only). GHSL observed 2018 over the whole
+country adds nothing (medAPE 30.7% to 30.6%, worst bin 1.75 to 1.76, the same as noise).
+AlphaEarth in the four states tested first lowers the error (31.4% to 27.0% by
+municipality) and the worst bin (1.76 to 1.52), but the centroid alone does the same
+(27.5%, 1.52), and the mean over building pixels is no better than the mean over the whole
+polygon. The polygons there are drawn tightly around the built-up area, so there is little
+left for a building mask to add. Tables: `results/druge_zemlje/meksiko/cela_zemlja/signals_*.csv`.
+
 ### 3. Large cities
 
 Predicted over census total for settlements above 50,000:
