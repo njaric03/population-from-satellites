@@ -1,0 +1,5 @@
+zemlja,protokol,varijanta,zbir_gradovi_prosek,zbir_gradovi_sd,medape_sve_prosek,medape_sve_sd,celina_odnos_prosek,celina_odnos_sd,celina_u_q10_q90_prosek,celina_u_q10_q90_sd,celina_ispod_q99_prosek,celina_ispod_q99_sd,n_semena
+RS,opstina,A_sama,0.81566,0.07222,0.26080,0.00474,0.71974,0.14073,1.00000,0.00000,1.00000,0.00000,5
+RS,opstina,D_plus_gradovi_suseda,0.90580,0.01942,0.26085,0.00444,0.89188,0.04056,1.00000,0.00000,1.00000,0.00000,5
+RS,visa,A_sama,0.74528,0.06705,0.28880,0.00577,0.59639,0.12518,0.60000,0.54772,1.00000,0.00000,5
+RS,visa,D_plus_gradovi_suseda,0.86629,0.01596,0.28888,0.00588,0.83028,0.03475,1.00000,0.00000,1.00000,0.00000,5

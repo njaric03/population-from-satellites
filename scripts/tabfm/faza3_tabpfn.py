@@ -8,7 +8,14 @@ run continues where it left off.
     python faza3_tabpfn.py probe
     python faza3_tabpfn.py run
     python faza3_tabpfn.py summarize
+
+Other inputs of the same format are chosen with arguments (defaults are phase 3 itself):
+
+    python faza3_tabpfn.py run --tabela f3_cetvrti_tabela.parquet
+        --foldovi f3_cetvrti_foldovi.parquet --izlaz faza3_cetvrti --zemlje HR
+        --celina "Zagreb četvrt"
 """
+import argparse
 import json
 import os
 import re
@@ -33,6 +40,8 @@ KEY = ["zemlja", "protokol", "seme", "varijanta"]
 ABD = ["A_sama", "B_plus_sused", "D_plus_gradovi_suseda"]
 C = ["C_kontrola_sela"]
 LIMIT_S = 90 * 60
+TABELA, FOLDOVI, CELINA = "faza3_tabela.parquet", "faza3_foldovi.parquet", None
+ZEMLJE, VARIJANTE = ["RS", "HR"], ABD + C
 
 
 def log(msg):
@@ -43,9 +52,10 @@ def log(msg):
 
 
 def data():
-    t = pd.read_parquet(IN / "faza3_tabela.parquet")
-    f = pd.read_parquet(IN / "faza3_foldovi.parquet")
-    assert len(t) == 11448 and t[ATR + ["ylog"]].notna().all().all()
+    t = pd.read_parquet(IN / TABELA)
+    f = pd.read_parquet(IN / FOLDOVI)
+    assert TABELA != "faza3_tabela.parquet" or len(t) == 11448
+    assert not t.duplicated(["zemlja", "nkey"]).any() and t[ATR + ["ylog"]].notna().all().all()
     assert np.allclose(t.ylog, np.log1p(t["pop"]))
     return t, f
 
@@ -115,6 +125,7 @@ def run():
     OUT.mkdir(parents=True, exist_ok=True)
     t, f = data()
     vers = {p: metadata.version(p) for p in ("tabpfn", "torch", "numpy", "pandas")}
+    log(f"INPUT {TABELA} {FOLDOVI} rows={len(t)} zemlje={ZEMLJE} varijante={VARIJANTE} celina={CELINA}")
     log(f"START tabpfn 3.5 gpu={torch.cuda.get_device_name(0)} versions={json.dumps(vers)}")
     done = pd.read_parquet(PRED) if PRED.exists() else None
     have = set() if done is None else set(done[KEY].drop_duplicates().itertuples(index=False, name=None))
@@ -126,10 +137,10 @@ def run():
                 log("SKIP seeds 3 and 4: over the limit")
                 break
         for seed in seeds:
-            for own in ("RS", "HR"):
+            for own in ZEMLJE:
                 for prot in ("opstina", "visa"):
                     for v in variants:
-                        if (own, prot, seed, v) in have:
+                        if v not in VARIJANTE or (own, prot, seed, v) in have:
                             continue
                         torch.cuda.empty_cache()
                         torch.cuda.reset_peak_memory_stats()
@@ -154,19 +165,18 @@ def run():
 
 def score(d):
     big, pos = d["pop"] >= GRAD, d["pop"] > 0
-    return pd.Series({"zbir_gradovi": d.pred[big].sum() / d["pop"][big].sum(),
-                      "medape_sve": ((d.pred - d["pop"]).abs() / d["pop"])[pos].median()})
+    s = {"zbir_gradovi": d.pred[big].sum() / d["pop"][big].sum(),
+         "medape_sve": ((d.pred - d["pop"]).abs() / d["pop"])[pos].median()}
+    if CELINA:
+        c = d[d.naselje.str.startswith(CELINA)]
+        s |= {"celina_odnos": c.pred.sum() / c["pop"].sum(),
+              "celina_u_q10_q90": c["pop"].between(c.q10, c.q90).mean(),
+              "celina_ispod_q99": (c["pop"] <= c.q99).mean()}
+    return pd.Series(s)
 
 
-def summarize():
-    d = pd.read_parquet(PRED)
-    s = d.groupby(KEY)[["pop", "pred"]].apply(score).reset_index()
-    g = s.groupby(["zemlja", "protokol", "varijanta"])[["zbir_gradovi", "medape_sve"]].agg(["mean", "std"])
-    g.columns = [f"{m}_{'prosek' if a == 'mean' else 'sd'}" for m, a in g.columns]
-    g["n_semena"] = s.groupby(["zemlja", "protokol", "varijanta"]).size()
-    g.reset_index().to_csv(OUT / "rezultati.csv", index=False, float_format="%.5f")
-
-    c = d[d["pop"] >= GRAD].copy()
+def per_row(d):
+    c = d.copy()
     c["odnos"] = c.pred / c["pop"]
     c["sem_u"] = c["pop"].between(c.q10, c.q90)
     c["sem_ispod"] = c["pop"] <= c.q99
@@ -177,8 +187,23 @@ def summarize():
     # Flags use the seed-mean quantiles; the udeo_ columns give the share of seeds.
     q["u_q10_q90"] = q["pop"].between(q.q10, q.q90)
     q["ispod_q99"] = q["pop"] <= q.q99
-    q.sort_values(["zemlja", "pop", "protokol", "varijanta"], ascending=[True, False, True, True]).to_csv(
-        OUT / "gradovi.csv", index=False, float_format="%.4f", encoding="utf-8-sig")
+    return q.sort_values(["zemlja", "pop", "protokol", "varijanta"], ascending=[True, False, True, True])
+
+
+def summarize():
+    d = pd.read_parquet(PRED)
+    s = d.groupby(KEY)[["naselje", "pop", "pred"] + QCOLS].apply(score).reset_index()
+    g = s.groupby(["zemlja", "protokol", "varijanta"])[[c for c in s if c not in KEY]].agg(["mean", "std"])
+    g.columns = [f"{m}_{'prosek' if a == 'mean' else 'sd'}" for m, a in g.columns]
+    g["n_semena"] = s.groupby(["zemlja", "protokol", "varijanta"]).size()
+    g.reset_index().to_csv(OUT / "rezultati.csv", index=False, float_format="%.5f")
+
+    q = per_row(d[d["pop"] >= GRAD])
+    q.to_csv(OUT / "gradovi.csv", index=False, float_format="%.4f", encoding="utf-8-sig")
+    if CELINA:
+        # Every row of the special unit, also the ones below GRAD.
+        per_row(d[d.naselje.str.startswith(CELINA)]).to_csv(
+            OUT / "celina.csv", index=False, float_format="%.4f", encoding="utf-8-sig")
     pd.set_option("display.width", 250)
     print(g.round(4).to_string())
     print(q.groupby(["zemlja", "protokol", "varijanta"])[["u_q10_q90", "ispod_q99"]].mean().round(3).to_string())
@@ -187,4 +212,17 @@ def summarize():
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     warnings.simplefilter("default", UserWarning)
-    {"probe": probe, "run": run, "summarize": summarize}[sys.argv[1]]()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("komanda", choices=["probe", "run", "summarize"])
+    ap.add_argument("--tabela", default=TABELA, help="file in ext/faza3")
+    ap.add_argument("--foldovi", default=FOLDOVI, help="file in ext/faza3")
+    ap.add_argument("--izlaz", default=OUT.name, help="folder in out")
+    ap.add_argument("--zemlje", nargs="+", default=ZEMLJE, choices=ZEMLJE)
+    ap.add_argument("--varijante", nargs="+", default=list("ABCD"), choices=list("ABCD"))
+    ap.add_argument("--celina", help="prefix of naselje for the extra total in rezultati.csv")
+    a = ap.parse_args()
+    TABELA, FOLDOVI, ZEMLJE, CELINA = a.tabela, a.foldovi, a.zemlje, a.celina
+    VARIJANTE = [v for v in ABD + C if v[0] in a.varijante]
+    OUT = b.OUT / a.izlaz
+    PRED, LOG = OUT / "predikcije.parquet", OUT / "run_log.txt"
+    {"probe": probe, "run": run, "summarize": summarize}[a.komanda]()

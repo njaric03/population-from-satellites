@@ -1,0 +1,137 @@
+﻿zemlja,nkey,naselje,pop,protokol,varijanta,n_semena,odnos,q10,q50,q90,q99,udeo_semena_u_q10_q90,udeo_semena_ispod_q99,u_q10_q90,ispod_q99
+HR,ZG_00566,Zagreb četvrt Sesvete,70800.0000,opstina,A_sama,5,0.9344,40945.9718,67134.0365,109276.3090,202787.1866,1.0000,1.0000,True,True
+HR,ZG_00566,Zagreb četvrt Sesvete,70800.0000,opstina,B_plus_sused,5,0.9316,48291.2575,66401.0125,91170.6797,126189.2871,1.0000,1.0000,True,True
+HR,ZG_00566,Zagreb četvrt Sesvete,70800.0000,opstina,C_kontrola_sela,5,0.9036,43868.0397,64167.5838,94485.7658,146741.3384,1.0000,1.0000,True,True
+HR,ZG_00566,Zagreb četvrt Sesvete,70800.0000,opstina,D_plus_gradovi_suseda,5,1.0459,50860.9593,74788.9323,108535.1205,165588.6984,1.0000,1.0000,True,True
+HR,ZG_00566,Zagreb četvrt Sesvete,70800.0000,visa,A_sama,5,0.9475,44281.3925,67676.8891,103808.6726,171921.3844,1.0000,1.0000,True,True
+HR,ZG_00566,Zagreb četvrt Sesvete,70800.0000,visa,B_plus_sused,5,0.9468,49510.2813,67422.3378,91731.5192,125843.1728,1.0000,1.0000,True,True
+HR,ZG_00566,Zagreb četvrt Sesvete,70800.0000,visa,C_kontrola_sela,5,0.9416,46419.8018,66767.7026,96936.8613,147686.5500,1.0000,1.0000,True,True
+HR,ZG_00566,Zagreb četvrt Sesvete,70800.0000,visa,D_plus_gradovi_suseda,5,1.0313,51990.7182,73513.6267,103463.5777,150602.5926,1.0000,1.0000,True,True
+HR,ZG_00663,Zagreb četvrt Trešnjevka - jug,65324.0000,opstina,A_sama,5,0.1531,2457.4211,11875.0632,35765.6358,137866.3895,0.0000,1.0000,False,True
+HR,ZG_00663,Zagreb četvrt Trešnjevka - jug,65324.0000,opstina,B_plus_sused,5,0.1533,2842.6099,11250.9112,31587.6404,82517.9582,0.0000,1.0000,False,True
+HR,ZG_00663,Zagreb četvrt Trešnjevka - jug,65324.0000,opstina,C_kontrola_sela,5,0.1100,2213.6398,7910.6150,21807.0513,55912.0904,0.0000,0.2000,False,False
+HR,ZG_00663,Zagreb četvrt Trešnjevka - jug,65324.0000,opstina,D_plus_gradovi_suseda,5,0.2311,4347.3575,17676.4265,47052.7401,144286.9290,0.0000,1.0000,False,True
+HR,ZG_00663,Zagreb četvrt Trešnjevka - jug,65324.0000,visa,A_sama,5,0.1577,2450.8730,12381.1421,36667.3111,147743.4897,0.0000,1.0000,False,True
+HR,ZG_00663,Zagreb četvrt Trešnjevka - jug,65324.0000,visa,B_plus_sused,5,0.1580,2949.4393,11613.8110,32429.1363,85409.2293,0.0000,1.0000,False,True
+HR,ZG_00663,Zagreb četvrt Trešnjevka - jug,65324.0000,visa,C_kontrola_sela,5,0.1143,2361.5870,8240.6419,22026.0207,55332.5478,0.0000,0.2000,False,False
+HR,ZG_00663,Zagreb četvrt Trešnjevka - jug,65324.0000,visa,D_plus_gradovi_suseda,5,0.2374,4370.2347,18055.5348,49309.3728,162657.5669,0.0000,1.0000,False,True
+HR,ZG_00434,Zagreb četvrt Novi Zagreb - zapad,63917.0000,opstina,A_sama,5,0.8035,37269.0218,51676.0300,71797.5383,103214.5873,0.8000,1.0000,True,True
+HR,ZG_00434,Zagreb četvrt Novi Zagreb - zapad,63917.0000,opstina,B_plus_sused,5,0.8202,40558.0829,52456.1971,68313.8449,91309.4998,0.8000,1.0000,True,True
+HR,ZG_00434,Zagreb četvrt Novi Zagreb - zapad,63917.0000,opstina,C_kontrola_sela,5,0.7928,38160.0900,50779.0341,68428.6507,94117.6847,0.8000,1.0000,True,True
+HR,ZG_00434,Zagreb četvrt Novi Zagreb - zapad,63917.0000,opstina,D_plus_gradovi_suseda,5,0.8229,39275.3787,52567.3592,71410.9924,98261.7917,0.8000,1.0000,True,True
+HR,ZG_00434,Zagreb četvrt Novi Zagreb - zapad,63917.0000,visa,A_sama,5,0.8266,39189.6162,53075.2955,72342.3989,100509.5469,1.0000,1.0000,True,True
+HR,ZG_00434,Zagreb četvrt Novi Zagreb - zapad,63917.0000,visa,B_plus_sused,5,0.8389,41616.3550,53582.0876,69703.6772,93005.6630,1.0000,1.0000,True,True
+HR,ZG_00434,Zagreb četvrt Novi Zagreb - zapad,63917.0000,visa,C_kontrola_sela,5,0.8257,40023.6794,52894.0919,70708.2741,96235.6747,0.8000,1.0000,True,True
+HR,ZG_00434,Zagreb četvrt Novi Zagreb - zapad,63917.0000,visa,D_plus_gradovi_suseda,5,0.8449,40903.9884,53965.2813,72309.9712,98024.4523,1.0000,1.0000,True,True
+HR,ZG_00132,Zagreb četvrt Gornja Dubrava,58255.0000,opstina,A_sama,5,0.6028,21234.7528,36137.9696,58578.4264,103889.4710,0.4000,1.0000,True,True
+HR,ZG_00132,Zagreb četvrt Gornja Dubrava,58255.0000,opstina,B_plus_sused,5,0.7472,31530.0959,44020.3009,60232.0691,85248.9014,0.6000,1.0000,True,True
+HR,ZG_00132,Zagreb četvrt Gornja Dubrava,58255.0000,opstina,C_kontrola_sela,5,0.6669,27500.0868,39023.7530,55597.5739,83504.4710,0.4000,1.0000,False,True
+HR,ZG_00132,Zagreb četvrt Gornja Dubrava,58255.0000,opstina,D_plus_gradovi_suseda,5,0.8165,31615.4027,47961.3270,72060.8637,114614.7420,1.0000,1.0000,True,True
+HR,ZG_00132,Zagreb četvrt Gornja Dubrava,58255.0000,visa,A_sama,5,0.6046,22834.2030,35835.7141,54924.9205,88941.0104,0.2000,1.0000,False,True
+HR,ZG_00132,Zagreb četvrt Gornja Dubrava,58255.0000,visa,B_plus_sused,5,0.7364,31265.8320,43286.1978,59040.5465,82472.2191,0.8000,1.0000,True,True
+HR,ZG_00132,Zagreb četvrt Gornja Dubrava,58255.0000,visa,C_kontrola_sela,5,0.6735,27975.4240,39360.2649,55534.2574,82375.2303,0.4000,1.0000,False,True
+HR,ZG_00132,Zagreb četvrt Gornja Dubrava,58255.0000,visa,D_plus_gradovi_suseda,5,0.7762,30688.0726,45487.7393,67131.0687,103986.7007,0.8000,1.0000,True,True
+HR,ZG_00426,Zagreb četvrt Novi Zagreb - istok,55898.0000,opstina,A_sama,5,0.2287,4791.0695,14379.4163,32762.3033,86364.0306,0.0000,1.0000,False,True
+HR,ZG_00426,Zagreb četvrt Novi Zagreb - istok,55898.0000,opstina,B_plus_sused,5,0.2021,3624.1359,12885.6374,30255.3856,71143.3864,0.0000,1.0000,False,True
+HR,ZG_00426,Zagreb četvrt Novi Zagreb - istok,55898.0000,opstina,C_kontrola_sela,5,0.1860,3158.0709,12148.6435,28590.6548,65926.0352,0.0000,1.0000,False,True
+HR,ZG_00426,Zagreb četvrt Novi Zagreb - istok,55898.0000,opstina,D_plus_gradovi_suseda,5,0.2522,5573.0200,15591.1699,33946.2939,82847.3539,0.0000,1.0000,False,True
+HR,ZG_00426,Zagreb četvrt Novi Zagreb - istok,55898.0000,visa,A_sama,5,0.2293,4452.3156,14832.2908,34364.8475,94933.6745,0.0000,1.0000,False,True
+HR,ZG_00426,Zagreb četvrt Novi Zagreb - istok,55898.0000,visa,B_plus_sused,5,0.2137,3834.4822,13570.0989,31966.7600,77702.5857,0.0000,1.0000,False,True
+HR,ZG_00426,Zagreb četvrt Novi Zagreb - istok,55898.0000,visa,C_kontrola_sela,5,0.1962,3408.7229,12800.7880,29933.8523,70791.4571,0.0000,0.6000,False,True
+HR,ZG_00426,Zagreb četvrt Novi Zagreb - istok,55898.0000,visa,D_plus_gradovi_suseda,5,0.2558,5415.5293,15918.1045,35643.6171,92460.2606,0.0000,1.0000,False,True
+HR,ZG_00612,Zagreb četvrt Stenjevec,53862.0000,opstina,A_sama,5,0.4004,9848.6208,22642.8593,47498.4481,120046.3583,0.0000,1.0000,False,True
+HR,ZG_00612,Zagreb četvrt Stenjevec,53862.0000,opstina,B_plus_sused,5,0.5846,15210.2639,32503.7099,65367.5601,145876.7918,1.0000,1.0000,True,True
+HR,ZG_00612,Zagreb četvrt Stenjevec,53862.0000,opstina,C_kontrola_sela,5,0.4386,10809.1576,25381.1649,50084.6665,111979.7589,0.2000,1.0000,False,True
+HR,ZG_00612,Zagreb četvrt Stenjevec,53862.0000,opstina,D_plus_gradovi_suseda,5,0.5565,14877.5787,30296.4889,62230.0265,145828.9211,1.0000,1.0000,True,True
+HR,ZG_00612,Zagreb četvrt Stenjevec,53862.0000,visa,A_sama,5,0.4591,11625.6271,26033.5604,53245.3288,141445.8232,0.4000,1.0000,False,True
+HR,ZG_00612,Zagreb četvrt Stenjevec,53862.0000,visa,B_plus_sused,5,0.6039,15852.3574,33467.0649,67163.9386,150353.6643,1.0000,1.0000,True,True
+HR,ZG_00612,Zagreb četvrt Stenjevec,53862.0000,visa,C_kontrola_sela,5,0.4530,11353.9099,26192.4116,51037.5825,114544.1832,0.2000,1.0000,False,True
+HR,ZG_00612,Zagreb četvrt Stenjevec,53862.0000,visa,D_plus_gradovi_suseda,5,0.5801,15459.3470,31416.8909,65413.9942,156918.3118,1.0000,1.0000,True,True
+HR,ZG_00442,Zagreb četvrt Peščenica - Žitnjak,53023.0000,opstina,A_sama,5,0.8709,25801.8918,47834.9312,82365.5971,169894.4246,1.0000,1.0000,True,True
+HR,ZG_00442,Zagreb četvrt Peščenica - Žitnjak,53023.0000,opstina,B_plus_sused,5,1.2401,36388.5497,66519.0053,118791.1887,235740.0020,1.0000,1.0000,True,True
+HR,ZG_00442,Zagreb četvrt Peščenica - Žitnjak,53023.0000,opstina,C_kontrola_sela,5,0.8801,27630.9805,48287.3678,79486.7044,149410.0889,1.0000,1.0000,True,True
+HR,ZG_00442,Zagreb četvrt Peščenica - Žitnjak,53023.0000,opstina,D_plus_gradovi_suseda,5,1.2313,35740.6285,66430.2507,118318.4669,241284.9327,1.0000,1.0000,True,True
+HR,ZG_00442,Zagreb četvrt Peščenica - Žitnjak,53023.0000,visa,A_sama,5,0.9219,28111.2609,50320.2755,86531.7667,186764.7534,1.0000,1.0000,True,True
+HR,ZG_00442,Zagreb četvrt Peščenica - Žitnjak,53023.0000,visa,B_plus_sused,5,1.2948,37199.5294,69522.5218,126552.7964,254984.8651,1.0000,1.0000,True,True
+HR,ZG_00442,Zagreb četvrt Peščenica - Žitnjak,53023.0000,visa,C_kontrola_sela,5,0.8859,27998.8746,48419.8461,80144.5237,156013.4801,1.0000,1.0000,True,True
+HR,ZG_00442,Zagreb četvrt Peščenica - Žitnjak,53023.0000,visa,D_plus_gradovi_suseda,5,1.2669,35750.4269,68569.2116,124720.7399,258183.5465,1.0000,1.0000,True,True
+HR,ZG_00671,Zagreb četvrt Trešnjevka - sjever,52974.0000,opstina,A_sama,5,0.4924,9118.1834,28211.7655,82612.9878,429361.1307,1.0000,1.0000,True,True
+HR,ZG_00671,Zagreb četvrt Trešnjevka - sjever,52974.0000,opstina,B_plus_sused,5,0.8938,29167.9780,47265.2223,77533.0100,144862.2415,1.0000,1.0000,True,True
+HR,ZG_00671,Zagreb četvrt Trešnjevka - sjever,52974.0000,opstina,C_kontrola_sela,5,0.5997,19049.9408,31577.5919,53781.1475,102968.0165,0.8000,1.0000,True,True
+HR,ZG_00671,Zagreb četvrt Trešnjevka - sjever,52974.0000,opstina,D_plus_gradovi_suseda,5,0.9941,30335.9465,53152.9266,92013.9554,194891.5284,1.0000,1.0000,True,True
+HR,ZG_00671,Zagreb četvrt Trešnjevka - sjever,52974.0000,visa,A_sama,5,0.6340,12264.1287,36125.7884,104022.8678,622842.8739,1.0000,1.0000,True,True
+HR,ZG_00671,Zagreb četvrt Trešnjevka - sjever,52974.0000,visa,B_plus_sused,5,0.8718,29114.0251,46036.8043,73861.2053,135289.8495,1.0000,1.0000,True,True
+HR,ZG_00671,Zagreb četvrt Trešnjevka - sjever,52974.0000,visa,C_kontrola_sela,5,0.6121,19584.2107,32205.2606,54522.9234,104772.4481,0.8000,1.0000,True,True
+HR,ZG_00671,Zagreb četvrt Trešnjevka - sjever,52974.0000,visa,D_plus_gradovi_suseda,5,1.0156,31302.0493,54025.6384,93324.8205,201567.0279,1.0000,1.0000,True,True
+HR,ZG_00329,Zagreb četvrt Maksimir,47356.0000,opstina,A_sama,5,0.6246,20040.3316,29745.9181,44359.2337,70220.4664,0.0000,1.0000,False,True
+HR,ZG_00329,Zagreb četvrt Maksimir,47356.0000,opstina,B_plus_sused,5,0.7673,27948.9080,36193.9178,47895.8034,65291.6153,0.8000,1.0000,True,True
+HR,ZG_00329,Zagreb četvrt Maksimir,47356.0000,opstina,C_kontrola_sela,5,0.7023,24129.3499,33190.3053,46350.9613,68439.1167,0.6000,1.0000,False,True
+HR,ZG_00329,Zagreb četvrt Maksimir,47356.0000,opstina,D_plus_gradovi_suseda,5,0.7677,26813.1486,36201.5233,49811.7912,73200.1370,0.8000,1.0000,True,True
+HR,ZG_00329,Zagreb četvrt Maksimir,47356.0000,visa,A_sama,5,0.6799,22514.8501,32301.6083,46877.8173,71336.6262,0.2000,1.0000,False,True
+HR,ZG_00329,Zagreb četvrt Maksimir,47356.0000,visa,B_plus_sused,5,0.7764,28424.2352,36595.4110,48238.1744,65505.9910,0.8000,1.0000,True,True
+HR,ZG_00329,Zagreb četvrt Maksimir,47356.0000,visa,C_kontrola_sela,5,0.7282,25209.2727,34406.6072,47643.7711,69714.6655,0.4000,1.0000,True,True
+HR,ZG_00329,Zagreb četvrt Maksimir,47356.0000,visa,D_plus_gradovi_suseda,5,0.7758,27548.5195,36589.7130,49460.5617,71221.4382,0.8000,1.0000,True,True
+HR,ZG_00507,Zagreb četvrt Podsused - Vrapče,44910.0000,opstina,A_sama,5,0.6246,19537.0212,28276.5320,40806.7212,61860.1231,0.2000,1.0000,False,True
+HR,ZG_00507,Zagreb četvrt Podsused - Vrapče,44910.0000,opstina,B_plus_sused,5,0.6821,22629.6277,30900.6778,41512.2319,57049.5026,0.2000,1.0000,False,True
+HR,ZG_00507,Zagreb četvrt Podsused - Vrapče,44910.0000,opstina,C_kontrola_sela,5,0.6228,19707.5045,28229.4855,39710.0086,57965.4574,0.0000,1.0000,False,True
+HR,ZG_00507,Zagreb četvrt Podsused - Vrapče,44910.0000,opstina,D_plus_gradovi_suseda,5,0.7216,24143.0915,32437.8004,43746.2938,61890.7160,0.2000,1.0000,False,True
+HR,ZG_00507,Zagreb četvrt Podsused - Vrapče,44910.0000,visa,A_sama,5,0.6241,20233.7440,28168.5663,39205.5443,56855.2616,0.0000,1.0000,False,True
+HR,ZG_00507,Zagreb četvrt Podsused - Vrapče,44910.0000,visa,B_plus_sused,5,0.6757,22594.1360,30508.2258,40840.7186,56131.8518,0.0000,1.0000,False,True
+HR,ZG_00507,Zagreb četvrt Podsused - Vrapče,44910.0000,visa,C_kontrola_sela,5,0.6208,20011.1467,28025.1051,39001.0626,56086.3392,0.0000,1.0000,False,True
+HR,ZG_00507,Zagreb četvrt Podsused - Vrapče,44910.0000,visa,D_plus_gradovi_suseda,5,0.6938,23553.5146,31145.5070,41465.8476,57179.2183,0.0000,1.0000,False,True
+HR,ZG_00680,Zagreb četvrt Trnje,40539.0000,opstina,A_sama,5,0.3368,3841.2134,15714.8778,46811.0182,188557.6269,0.8000,1.0000,True,True
+HR,ZG_00680,Zagreb četvrt Trnje,40539.0000,opstina,B_plus_sused,5,0.4618,5677.4431,21160.7913,54969.3502,153264.7715,1.0000,1.0000,True,True
+HR,ZG_00680,Zagreb četvrt Trnje,40539.0000,opstina,C_kontrola_sela,5,0.2938,3437.6044,13379.7363,36856.5373,113064.6652,0.2000,1.0000,False,True
+HR,ZG_00680,Zagreb četvrt Trnje,40539.0000,opstina,D_plus_gradovi_suseda,5,0.5417,7682.5408,24416.6850,62824.5003,200363.9951,1.0000,1.0000,True,True
+HR,ZG_00680,Zagreb četvrt Trnje,40539.0000,visa,A_sama,5,0.3666,4641.0891,17001.5738,49032.1876,213337.2185,1.0000,1.0000,True,True
+HR,ZG_00680,Zagreb četvrt Trnje,40539.0000,visa,B_plus_sused,5,0.4627,5849.8189,21052.6420,54441.6546,153423.5557,1.0000,1.0000,True,True
+HR,ZG_00680,Zagreb četvrt Trnje,40539.0000,visa,C_kontrola_sela,5,0.3001,3852.8873,13477.1023,35056.3525,102733.2267,0.0000,1.0000,False,True
+HR,ZG_00680,Zagreb četvrt Trnje,40539.0000,visa,D_plus_gradovi_suseda,5,0.5371,7848.4980,23915.4415,63091.7649,212646.0739,1.0000,1.0000,True,True
+HR,ZG_00094,Zagreb četvrt Črnomerec,38084.0000,opstina,A_sama,5,0.5877,15819.9539,22656.8599,31679.1435,46625.6614,0.0000,1.0000,False,True
+HR,ZG_00094,Zagreb četvrt Črnomerec,38084.0000,opstina,B_plus_sused,5,0.7110,19520.0770,27231.1429,37625.1609,54316.5308,0.4000,1.0000,False,True
+HR,ZG_00094,Zagreb četvrt Črnomerec,38084.0000,opstina,C_kontrola_sela,5,0.6185,17038.7003,23700.7119,32605.0184,46861.8566,0.0000,1.0000,False,True
+HR,ZG_00094,Zagreb četvrt Črnomerec,38084.0000,opstina,D_plus_gradovi_suseda,5,0.7538,20950.3552,28699.5534,39579.0567,57553.5346,0.8000,1.0000,True,True
+HR,ZG_00094,Zagreb četvrt Črnomerec,38084.0000,visa,A_sama,5,0.6123,17037.5438,23529.6070,31960.8008,45245.4796,0.0000,1.0000,False,True
+HR,ZG_00094,Zagreb četvrt Črnomerec,38084.0000,visa,B_plus_sused,5,0.7066,19697.9203,26988.2937,36898.6844,52719.1524,0.0000,1.0000,False,True
+HR,ZG_00094,Zagreb četvrt Črnomerec,38084.0000,visa,C_kontrola_sela,5,0.6267,17450.6070,23983.2717,32746.2932,46271.3865,0.0000,1.0000,False,True
+HR,ZG_00094,Zagreb četvrt Črnomerec,38084.0000,visa,D_plus_gradovi_suseda,5,0.7383,20930.4789,28009.8352,38118.3356,54643.1166,0.8000,1.0000,True,True
+HR,ZG_00108,Zagreb četvrt Donja Dubrava,33537.0000,opstina,A_sama,5,0.5658,10916.4308,19402.3586,32647.7969,60216.1049,0.2000,1.0000,False,True
+HR,ZG_00108,Zagreb četvrt Donja Dubrava,33537.0000,opstina,B_plus_sused,5,0.8828,21271.9492,29738.5207,41602.2361,61628.4505,1.0000,1.0000,True,True
+HR,ZG_00108,Zagreb četvrt Donja Dubrava,33537.0000,opstina,C_kontrola_sela,5,0.7929,18080.0287,26720.4549,39387.4675,62312.5020,1.0000,1.0000,True,True
+HR,ZG_00108,Zagreb četvrt Donja Dubrava,33537.0000,opstina,D_plus_gradovi_suseda,5,0.7783,18152.4419,26170.6691,37760.7801,58007.4976,1.0000,1.0000,True,True
+HR,ZG_00108,Zagreb četvrt Donja Dubrava,33537.0000,visa,A_sama,5,0.6015,12195.9369,20435.0202,33219.4491,59421.6938,0.4000,1.0000,False,True
+HR,ZG_00108,Zagreb četvrt Donja Dubrava,33537.0000,visa,B_plus_sused,5,0.8679,20976.1686,29184.8767,40719.5979,60000.5779,1.0000,1.0000,True,True
+HR,ZG_00108,Zagreb četvrt Donja Dubrava,33537.0000,visa,C_kontrola_sela,5,0.7945,18236.0688,26713.3086,39147.4701,61443.4862,1.0000,1.0000,True,True
+HR,ZG_00108,Zagreb četvrt Donja Dubrava,33537.0000,visa,D_plus_gradovi_suseda,5,0.7699,18135.4318,25805.5650,37035.0426,56657.4304,0.8000,1.0000,True,True
+HR,ZG_00116,Zagreb četvrt Donji grad,31209.0000,opstina,A_sama,5,0.3663,300.7776,20924.5735,233650.5990,6720895.1351,1.0000,1.0000,True,True
+HR,ZG_00116,Zagreb četvrt Donji grad,31209.0000,opstina,B_plus_sused,5,1.1410,12289.2929,42699.5013,88956.8654,231858.4444,1.0000,1.0000,True,True
+HR,ZG_00116,Zagreb četvrt Donji grad,31209.0000,opstina,C_kontrola_sela,5,0.3844,1562.9730,15465.7020,73962.8797,502216.0761,1.0000,1.0000,True,True
+HR,ZG_00116,Zagreb četvrt Donji grad,31209.0000,opstina,D_plus_gradovi_suseda,5,1.2569,10206.9437,51474.8672,120457.4130,519075.5969,1.0000,1.0000,True,True
+HR,ZG_00116,Zagreb četvrt Donji grad,31209.0000,visa,A_sama,5,0.6128,663.9000,33331.3905,281995.5425,6355997.6688,1.0000,1.0000,True,True
+HR,ZG_00116,Zagreb četvrt Donji grad,31209.0000,visa,B_plus_sused,5,1.1958,13751.0637,43719.7285,92789.7899,251626.5302,1.0000,1.0000,True,True
+HR,ZG_00116,Zagreb četvrt Donji grad,31209.0000,visa,C_kontrola_sela,5,0.4983,2124.5897,19703.1655,85403.4158,583717.6915,1.0000,1.0000,True,True
+HR,ZG_00116,Zagreb četvrt Donji grad,31209.0000,visa,D_plus_gradovi_suseda,5,1.3085,11851.8045,51449.2333,124265.3879,561335.4078,1.0000,1.0000,True,True
+HR,ZG_00159,Zagreb četvrt Gornji grad - Medveščak,26423.0000,opstina,A_sama,5,1.0265,14613.2496,27844.3442,51514.5165,112137.2319,1.0000,1.0000,True,True
+HR,ZG_00159,Zagreb četvrt Gornji grad - Medveščak,26423.0000,opstina,B_plus_sused,5,0.9847,17083.9655,26026.8397,39924.8164,65806.2201,1.0000,1.0000,True,True
+HR,ZG_00159,Zagreb četvrt Gornji grad - Medveščak,26423.0000,opstina,C_kontrola_sela,5,0.9005,15712.8339,24014.7637,36046.6275,58550.4007,1.0000,1.0000,True,True
+HR,ZG_00159,Zagreb četvrt Gornji grad - Medveščak,26423.0000,opstina,D_plus_gradovi_suseda,5,1.1751,18913.8328,30930.9885,51933.6263,99586.3220,1.0000,1.0000,True,True
+HR,ZG_00159,Zagreb četvrt Gornji grad - Medveščak,26423.0000,visa,A_sama,5,1.0661,15318.0764,29117.0212,52886.8877,114843.4803,1.0000,1.0000,True,True
+HR,ZG_00159,Zagreb četvrt Gornji grad - Medveščak,26423.0000,visa,B_plus_sused,5,1.0095,17536.4411,26669.1906,40860.9737,67068.5163,1.0000,1.0000,True,True
+HR,ZG_00159,Zagreb četvrt Gornji grad - Medveščak,26423.0000,visa,C_kontrola_sela,5,0.9302,16157.6889,24753.4728,37524.9033,62124.1162,1.0000,1.0000,True,True
+HR,ZG_00159,Zagreb četvrt Gornji grad - Medveščak,26423.0000,visa,D_plus_gradovi_suseda,5,1.1461,18986.1944,30128.7381,49137.2814,91650.2753,1.0000,1.0000,True,True
+HR,ZG_00493,Zagreb četvrt Podsljeme,18974.0000,opstina,A_sama,5,0.4246,4273.7439,8278.0923,15169.3857,26289.0526,0.0000,1.0000,False,True
+HR,ZG_00493,Zagreb četvrt Podsljeme,18974.0000,opstina,B_plus_sused,5,0.6096,7388.2958,11754.6377,18198.6811,28446.4917,0.0000,1.0000,False,True
+HR,ZG_00493,Zagreb četvrt Podsljeme,18974.0000,opstina,C_kontrola_sela,5,0.5675,6799.4699,11079.5301,16818.4317,25880.7287,0.0000,1.0000,False,True
+HR,ZG_00493,Zagreb četvrt Podsljeme,18974.0000,opstina,D_plus_gradovi_suseda,5,0.5720,5352.0715,11380.2581,21596.3090,37409.8370,0.8000,1.0000,True,True
+HR,ZG_00493,Zagreb četvrt Podsljeme,18974.0000,visa,A_sama,5,0.4677,5285.8873,8975.0871,15016.1473,24683.7069,0.0000,1.0000,False,True
+HR,ZG_00493,Zagreb četvrt Podsljeme,18974.0000,visa,B_plus_sused,5,0.6145,7705.0372,11728.0880,17818.6214,27520.1016,0.2000,1.0000,False,True
+HR,ZG_00493,Zagreb četvrt Podsljeme,18974.0000,visa,C_kontrola_sela,5,0.5825,7297.1836,11221.9677,16634.4631,25161.7809,0.0000,1.0000,False,True
+HR,ZG_00493,Zagreb četvrt Podsljeme,18974.0000,visa,D_plus_gradovi_suseda,5,0.6163,6524.7510,11935.6836,21145.2491,35804.1979,0.8000,1.0000,True,True
+HR,ZG_00051,Zagreb četvrt Brezovica,12046.0000,opstina,A_sama,5,0.9393,8077.2089,11299.3259,16085.4093,23580.0228,1.0000,1.0000,True,True
+HR,ZG_00051,Zagreb četvrt Brezovica,12046.0000,opstina,B_plus_sused,5,1.0112,9530.3139,12136.4384,15684.5451,20838.2805,1.0000,1.0000,True,True
+HR,ZG_00051,Zagreb četvrt Brezovica,12046.0000,opstina,C_kontrola_sela,5,1.0175,9519.9355,12208.2675,15913.8503,21285.4943,1.0000,1.0000,True,True
+HR,ZG_00051,Zagreb četvrt Brezovica,12046.0000,opstina,D_plus_gradovi_suseda,5,0.9631,8577.6991,11494.7456,16028.3570,23572.8634,1.0000,1.0000,True,True
+HR,ZG_00051,Zagreb četvrt Brezovica,12046.0000,visa,A_sama,5,0.9783,8691.5468,11741.6942,16160.1337,22956.7906,1.0000,1.0000,True,True
+HR,ZG_00051,Zagreb četvrt Brezovica,12046.0000,visa,B_plus_sused,5,1.0215,9675.2478,12243.3511,15797.8271,20986.1775,1.0000,1.0000,True,True
+HR,ZG_00051,Zagreb četvrt Brezovica,12046.0000,visa,C_kontrola_sela,5,1.0347,9690.4034,12391.0351,16209.2879,21780.5645,1.0000,1.0000,True,True
+HR,ZG_00051,Zagreb četvrt Brezovica,12046.0000,visa,D_plus_gradovi_suseda,5,0.9836,8918.8280,11727.3389,16052.6685,23121.1564,1.0000,1.0000,True,True

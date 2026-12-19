@@ -1,0 +1,5 @@
+﻿zemlja,nkey,naselje,pop,protokol,varijanta,n_semena,odnos,q10,q50,q90,q99,udeo_semena_u_q10_q90,udeo_semena_ispod_q99,u_q10_q90,ispod_q99
+RS,BG_unija,"БЕОГРАД (ceo, 10 delova)",1197714.0000,opstina,A_sama,5,0.7197,439149.4171,822762.6799,1874622.5888,6360427.5574,1.0000,1.0000,True,True
+RS,BG_unija,"БЕОГРАД (ceo, 10 delova)",1197714.0000,opstina,D_plus_gradovi_suseda,5,0.8919,690438.3460,1057983.4901,1711673.0284,2861244.6554,1.0000,1.0000,True,True
+RS,BG_unija,"БЕОГРАД (ceo, 10 delova)",1197714.0000,visa,A_sama,5,0.5964,385086.8082,686504.5376,1452512.9167,4282744.4674,0.6000,1.0000,True,True
+RS,BG_unija,"БЕОГРАД (ceo, 10 delova)",1197714.0000,visa,D_plus_gradovi_suseda,5,0.8303,655022.0808,986352.3765,1558615.2583,2541557.6665,1.0000,1.0000,True,True
