@@ -55,9 +55,9 @@ account. The plots are in [`figures/`](figures/).
 
 ### The labels were checked before modelling
 
-Joining the census with the settlement geometry matches **99.98%** of 4,721 settlements in
+Joining the census with the settlement geometry matches **all** 4,721 settlements in
 168 municipalities, and the total agrees with the official census population of
-**6,646,833**.
+**6,647,003**.
 
 The completeness of the Overture fields was measured, not assumed: **the number of floors
 is present for 0.76% of buildings and the height for 0.05%**, unevenly across districts.
@@ -112,6 +112,73 @@ preprocessing the other models need.
 Post-hoc calibration changes almost nothing, because the slopes on the log-log scale are
 already close to 1 (1.00 to 1.08), so it stays as a check rather than a correction.
 
+## Depopulation bias and what a prior census is worth
+
+A follow-up to the course project, on all 4,720 settlements, with a gradient boosting
+model on the 14 footprint features, GroupKFold by municipality and by district, 5 seeds.
+The scripts are in `scripts/signals/`, `scripts/baselines/` and `scripts/analysis/`, and
+the summary tables in [`results/depopulacija/`](results/depopulacija/).
+
+**Buildings stay, people leave.** A model that only sees buildings overestimates
+settlements that were already shrinking: in settlements that lost more than 40% of their
+population between 2002 and 2011, the median ratio of predicted to census population in
+2022 is **1.49** (by municipality) and 1.40 (by district). The prior trend is used for the
+bins because the change up to 2022 is mechanically tied to the target.
+
+| Inputs, no census | R²log municipality / district | Ratio in the worst bin |
+|---|---|---|
+| Footprints | 0.848 / 0.786 | 1.49 / 1.40 |
+| + night lights (VIIRS 2012-16, DMSP) | 0.865 / 0.807 | 1.40 / 1.40 |
+| + Sentinel-2 NDVI per building, 2022 and change from 2018 | 0.876 / 0.823 | 1.36 / 1.31 |
+| + GHSL built-up, 100 m epochs | 0.894 / 0.871 | 1.28 / 1.25 |
+| + GHSL built-up observed 2018, 10 m | 0.900 / 0.877 | 1.25 / 1.16 |
+| GHSL observed 2018 alone, no footprints | 0.887 / 0.874 | |
+| Upper bound: occupied dwellings from the census | 0.976 / 0.974 | 1.09 / 1.11 |
+
+![Ratio by prior trend](figures/occupancy_signals.png)
+
+Three caveats that were measured rather than assumed:
+
+- **Part of the bias is size.** 415 of the 473 settlements in the worst bin had fewer than
+  100 inhabitants in 2011. With controls for size the coefficient on the prior trend falls
+  from -0.91 to -0.27 (by municipality, p = 0.007) and is not significant by district.
+  Within the class under 100 inhabitants, shrinking settlements are still overestimated by
+  0.40 more than stable ones (95% interval 0.20 to 0.62).
+- **It is not one model's quirk.** Ridge gives 2.05 in the worst bin, random forest 1.58,
+  boosting 1.47 to 1.50. Tuned CatBoost, XGBoost and LightGBM (nested, 30 Optuna trials)
+  reach R²log 0.853 to 0.857 by municipality and leave the bias unchanged.
+- **"Satellites do not see abandoned houses as built" is not supported.** The share of
+  Overture buildings that Sentinel-derived built-up layers miss does not explain the
+  residual once size is fixed (5.1 million buildings checked).
+
+Gridded products were compared as baselines, not used as inputs. WorldPop Global2 R2025A
+is fitted to the 2022 census in Serbia (R²log 0.999), so it is not an independent
+baseline. GHS-POP R2023A rests on the 2011 census and overestimates the worst bin by 1.85.
+
+**With a prior census, buildings add almost nothing.** On 4,599 settlements with a valid
+2011 count (municipalities that boycotted the 2011 census are left out), median absolute
+percentage error for 2022:
+
+| Method | medAPE |
+|---|---|
+| Copy of the 2011 census | 26.9% |
+| GHS-POP 2022 (interpolated) | 18.4% |
+| Own 2002-2011 trend extrapolated, no learning | 10.7% |
+| Model trained on 1991-2002-2011, no 2022 labels | 9.1% |
+| GBM on 2011 population and trend | 8.4% |
+| + footprints and address counts | 8.1% |
+| + GHSL observed 2018 | 7.9% |
+
+Labelling more municipalities barely helps: 2% of them already give about 10%, and 80%
+give 8%. The overestimate of shrinking settlements stays at 1.23 to 1.28 even with the
+census, and the error is concentrated in the smallest settlements (25% under 100
+inhabitants, 3.4% above 5,000).
+
+Rasters are read from `data/rasteri/` and outputs go to `data/signals/`; both can be
+redirected with the `POPULACIJA_SIGNALS_*` variables in
+[`scripts/config.py`](scripts/config.py). Each script is run as a module, for example
+`python -m scripts.signals.census_update`.
+
 ## Data sources
 
 | Role | Source |
@@ -120,6 +187,10 @@ already close to 1 (1.00 to 1.08), so it stays as a check rather than a correcti
 | Settlement geometry | Register of Spatial Units, GeoSrbija (https://download.geosrbija.rs) |
 | Population (label) | 2022 Census, Statistical Office of the Republic of Serbia (https://popis2022.stat.gov.rs/sr-latn/popisni-podaci-eksel-tabele/) |
 | Building footprints | Overture Maps (https://docs.overturemaps.org/guides/buildings/) |
+| Built-up surface, volume, height | GHSL R2023A, JRC (https://human-settlement.emergence.jrc.ec.europa.eu) |
+| Night lights | VIIRS and DMSP covariates, WorldPop (https://www.worldpop.org) |
+| Earlier censuses, dwellings | Statistical Office of the Republic of Serbia, comparative tables 1948-2022 |
+| Gridded baselines | GHS-POP R2023A, WorldPop Global2 R2025A |
 
 Starting reference: Yeh et al., *Using publicly available satellite imagery and deep
 learning to understand economic well-being in Africa*, Nature Communications (2020).

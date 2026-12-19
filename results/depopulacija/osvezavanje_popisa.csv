@@ -1,0 +1,67 @@
+test,estimator,protocol,uses_2022,r2_log,medape,mae,total_err,ratio_change_2011_2022_lt40,ratio_change_2002_2011_lt40
+R0,i_pop2011__ridge__level,opstina,settlement labels (OOF),0.97700,0.10256,214.73944,0.11160,1.35445,1.09766
+R0,i_pop2011__ridge__change,opstina,settlement labels (OOF),0.97700,0.10256,213.96033,0.11097,1.35471,1.09794
+R0,i_pop2011__hgb_default__level,opstina,settlement labels (OOF),0.97585,0.10055,390.75225,-0.07213,1.32845,1.06675
+R0,i_pop2011__hgb_default__change,opstina,settlement labels (OOF),0.97694,0.09629,108.22614,-0.01849,1.32939,1.04357
+R0,ii_pop2011_trend__ridge__level,opstina,settlement labels (OOF),0.97726,0.09525,170.03184,0.08261,1.33974,1.05601
+R0,ii_pop2011_trend__ridge__change,opstina,settlement labels (OOF),0.97726,0.09497,162.67372,0.07655,1.34139,1.05803
+R0,ii_pop2011_trend__hgb_default__level,opstina,settlement labels (OOF),0.97591,0.09031,354.80150,-0.06519,1.28899,1.00405
+R0,ii_pop2011_trend__hgb_default__change,opstina,settlement labels (OOF),0.97686,0.08400,84.25266,-0.01740,1.28793,0.99541
+R0,iii_ii_fp_addr__ridge__level,opstina,settlement labels (OOF),0.97959,0.09132,138.94865,0.02439,1.28796,1.01997
+R0,iii_ii_fp_addr__ridge__change,opstina,settlement labels (OOF),0.97959,0.09110,138.91822,0.02486,1.28842,1.02095
+R0,iii_ii_fp_addr__hgb_default__level,opstina,settlement labels (OOF),0.97796,0.08758,315.73164,-0.06951,1.24720,0.98092
+R0,iii_ii_fp_addr__hgb_default__change,opstina,settlement labels (OOF),0.97909,0.08142,88.41433,-0.02164,1.24615,0.96325
+R0,iv_iii_ghsl2018__ridge__level,opstina,settlement labels (OOF),0.97996,0.09014,123.71735,-0.01151,1.26785,1.01107
+R0,iv_iii_ghsl2018__ridge__change,opstina,settlement labels (OOF),0.97999,0.09005,123.53305,-0.01024,1.27013,1.01200
+R0,iv_iii_ghsl2018__hgb_default__level,opstina,settlement labels (OOF),0.97920,0.08656,311.80854,-0.06517,1.23208,0.98910
+R0,iv_iii_ghsl2018__hgb_default__change,opstina,settlement labels (OOF),0.98040,0.07931,88.20748,-0.02226,1.23424,0.97971
+R0,v_fp_addr_ghsl_nocensus__ridge__level,opstina,settlement labels (OOF),0.91307,0.24210,391.04883,-0.07470,1.40981,1.38840
+R0,v_fp_addr_ghsl_nocensus__hgb_default__level,opstina,settlement labels (OOF),0.92028,0.22468,416.56915,-0.10000,1.37179,1.29600
+R0,iii_ii_fp_addr__hgb_reference__level,opstina,settlement labels (OOF),0.97795,0.08821,314.97430,-0.06822,1.25026,0.97504
+R0,iii_ii_fp_addr__hgb_reference__change,opstina,settlement labels (OOF),0.97884,0.08175,84.86894,-0.01816,1.24473,0.97243
+R0,iii_exact_change0211__hgb_reference__level,opstina,settlement labels (OOF),0.97805,0.08838,314.71407,-0.06650,1.24912,0.97931
+R0,iii_exact_change0211__hgb_reference__change,opstina,settlement labels (OOF),0.97904,0.08099,84.24918,-0.01796,1.24291,0.98656
+R0,iii_exact_change0211__hgb_default__level,opstina,settlement labels (OOF),0.97797,0.08755,315.14492,-0.07034,1.25095,0.97893
+R0,iii_exact_change0211__hgb_default__change,opstina,settlement labels (OOF),0.97932,0.08128,88.74653,-0.02202,1.24167,0.97633
+R0,i_pop2011__ridge__level,okrug,settlement labels (OOF),0.97687,0.10368,210.90811,0.10837,1.36019,1.10828
+R0,i_pop2011__ridge__change,okrug,settlement labels (OOF),0.97687,0.10364,210.14057,0.10774,1.36056,1.10879
+R0,i_pop2011__hgb_default__level,okrug,settlement labels (OOF),0.97534,0.10142,412.63966,-0.09939,1.33542,1.06808
+R0,i_pop2011__hgb_default__change,okrug,settlement labels (OOF),0.97677,0.09715,114.55072,-0.02293,1.33609,1.05652
+R0,ii_pop2011_trend__ridge__level,okrug,settlement labels (OOF),0.97723,0.09580,166.45530,0.07972,1.33762,1.05962
+R0,ii_pop2011_trend__ridge__change,okrug,settlement labels (OOF),0.97722,0.09549,158.46368,0.07309,1.34127,1.06465
+R0,ii_pop2011_trend__hgb_default__level,okrug,settlement labels (OOF),0.97550,0.09085,406.19170,-0.09523,1.28574,1.00469
+R0,ii_pop2011_trend__hgb_default__change,okrug,settlement labels (OOF),0.97690,0.08453,88.83718,-0.02201,1.28403,0.99042
+R0,iii_ii_fp_addr__ridge__level,okrug,settlement labels (OOF),0.97779,0.09167,138.83655,0.01881,1.27864,1.01253
+R0,iii_ii_fp_addr__ridge__change,okrug,settlement labels (OOF),0.97839,0.09082,137.46668,0.02054,1.28525,1.01373
+R0,iii_ii_fp_addr__hgb_default__level,okrug,settlement labels (OOF),0.97769,0.09007,362.13569,-0.12120,1.25161,0.97551
+R0,iii_ii_fp_addr__hgb_default__change,okrug,settlement labels (OOF),0.97929,0.08360,94.27302,-0.02753,1.25161,0.96632
+R0,iv_iii_ghsl2018__ridge__level,okrug,settlement labels (OOF),0.97891,0.09136,139.75210,-0.02610,1.26646,1.00989
+R0,iv_iii_ghsl2018__ridge__change,okrug,settlement labels (OOF),0.97901,0.09126,139.62387,-0.02318,1.26898,1.01303
+R0,iv_iii_ghsl2018__hgb_default__level,okrug,settlement labels (OOF),0.97895,0.08914,360.24992,-0.11421,1.23028,0.97458
+R0,iv_iii_ghsl2018__hgb_default__change,okrug,settlement labels (OOF),0.98068,0.08297,95.25398,-0.02903,1.23011,0.96926
+R0,v_fp_addr_ghsl_nocensus__ridge__level,okrug,settlement labels (OOF),0.90488,0.24775,403.62348,-0.08845,1.37957,1.35228
+R0,v_fp_addr_ghsl_nocensus__hgb_default__level,okrug,settlement labels (OOF),0.90930,0.24014,476.91716,-0.14481,1.34105,1.22977
+R0,iii_ii_fp_addr__hgb_reference__level,okrug,settlement labels (OOF),0.97772,0.09104,360.93221,-0.11286,1.24807,0.97450
+R0,iii_ii_fp_addr__hgb_reference__change,okrug,settlement labels (OOF),0.97924,0.08497,92.47240,-0.02574,1.24984,0.96162
+R0,iii_exact_change0211__hgb_reference__level,okrug,settlement labels (OOF),0.97782,0.09019,360.39035,-0.11365,1.25015,0.97272
+R0,iii_exact_change0211__hgb_reference__change,okrug,settlement labels (OOF),0.97915,0.08543,92.60845,-0.02605,1.24731,0.96909
+R0,iii_exact_change0211__hgb_default__level,okrug,settlement labels (OOF),0.97780,0.09031,363.67133,-0.11891,1.24859,0.96994
+R0,iii_exact_change0211__hgb_default__change,okrug,settlement labels (OOF),0.97932,0.08486,94.95865,-0.02810,1.24916,0.97026
+T1,a_copy_2011,none,none,0.94129,0.26909,180.59904,0.09024,2.01962,1.78947
+T1,b_national_factor,none,national 2022 total,0.95620,0.17235,134.91634,0.00000,1.85244,1.64135
+T1,c_municipality_factor,none,municipality 2022 totals,0.96618,0.10850,71.82453,0.00000,1.71285,1.49068
+T1,d_own_trend,none,none,0.96315,0.10730,130.01461,0.06947,1.27119,0.79356
+T1,e_shrunk_trend,opstina,"settlement labels (1 parameter, OOF)",0.96654,0.13469,125.03061,0.07318,1.45208,1.02084
+T1,e_shrunk_trend,okrug,"settlement labels (1 parameter, OOF)",0.96654,0.13463,125.05863,0.07331,1.45591,1.02152
+T3,T3_ridge__census_only,none,none,0.97700,0.09695,291.68812,0.18125,1.30210,0.98704
+T3,T3_hgb_default__census_only,none,none,0.97580,0.09111,95.58286,0.03157,1.27550,0.94740
+T3,T3_ridge__census_ghsl,none,none,0.97632,0.11257,176.73369,0.10218,1.38515,1.05265
+T3,T3_hgb_default__census_ghsl,none,none,0.97673,0.09459,104.89709,0.01061,1.33333,1.03784
+T3,T3_ridge__ghsl_only_plus_size,none,none,0.97566,0.12231,228.93478,0.14026,1.43028,1.17302
+T3,T3_hgb_default__ghsl_only_plus_size,none,none,0.97572,0.10366,109.28772,-0.00144,1.38998,1.15698
+T3,T3_ridge__ANACHRONISTIC_census_ghsl_fp_addr,none,none,0.97783,0.12038,159.03279,0.07898,1.37941,1.07003
+T3,T3_hgb_default__ANACHRONISTIC_census_ghsl_fp_addr,none,none,0.97745,0.10832,117.43842,0.03088,1.34742,0.99206
+gridded,ghs_2022_interp,none,none,0.95413,0.18431,167.61411,0.10044,1.85154,1.60209
+gridded,ghs_2025,none,none,0.95906,0.15102,150.60225,0.07293,1.78783,1.52333
+gridded,ghs_2020,none,none,0.95032,0.21039,185.64774,0.11878,1.89114,1.65867
+gridded,wp_2022,none,WorldPop: census-fitted,0.99896,0.01713,33.10230,0.02168,0.98770,0.97667

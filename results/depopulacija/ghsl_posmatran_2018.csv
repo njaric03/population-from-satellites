@@ -1,0 +1,97 @@
+estimator,deployable,protocol,analysis,subset,bin,stat,mean,std,n_seeds,n
+gbm_footprints,True,opstina,metrics,all,,oof_r2_log,0.8481,0.0193,5,4720
+gbm_footprints,True,opstina,metrics,all,,oof_medape,0.2999,0.0018,5,4720
+gbm_footprints,True,opstina,ratio_by_change_2002_2011,all,< -40%,median_ratio,1.4873,0.0384,5,473
+gbm_footprints,True,opstina,ratio_by_change_2002_2011,all,-40..-30%,median_ratio,1.2632,0.0285,5,416
+gbm_footprints,True,opstina,ratio_by_change_2002_2011,all,-30..-20%,median_ratio,1.0893,0.0046,5,830
+gbm_footprints,True,opstina,ratio_by_change_2002_2011,all,-20..-10%,median_ratio,0.9797,0.0099,5,1492
+gbm_footprints,True,opstina,ratio_by_change_2002_2011,all,-10..0%,median_ratio,0.9053,0.0058,5,922
+gbm_footprints,True,opstina,ratio_by_change_2002_2011,all,>= 0%,median_ratio,0.8823,0.0137,5,465
+gbm_ghsl_observed_2018_only,True,opstina,metrics,all,,oof_r2_log,0.8873,0.0032,5,4720
+gbm_ghsl_observed_2018_only,True,opstina,metrics,all,,oof_medape,0.2571,0.0029,5,4720
+gbm_ghsl_observed_2018_only,True,opstina,ratio_by_change_2002_2011,all,< -40%,median_ratio,1.3386,0.0267,5,473
+gbm_ghsl_observed_2018_only,True,opstina,ratio_by_change_2002_2011,all,-40..-30%,median_ratio,1.1500,0.0196,5,416
+gbm_ghsl_observed_2018_only,True,opstina,ratio_by_change_2002_2011,all,-30..-20%,median_ratio,1.0942,0.0057,5,830
+gbm_ghsl_observed_2018_only,True,opstina,ratio_by_change_2002_2011,all,-20..-10%,median_ratio,1.0021,0.0042,5,1492
+gbm_ghsl_observed_2018_only,True,opstina,ratio_by_change_2002_2011,all,-10..0%,median_ratio,0.9343,0.0078,5,922
+gbm_ghsl_observed_2018_only,True,opstina,ratio_by_change_2002_2011,all,>= 0%,median_ratio,0.8861,0.0071,5,465
+gbm_ghsl_static_only,True,opstina,metrics,all,,oof_r2_log,0.8729,0.0015,5,4720
+gbm_ghsl_static_only,True,opstina,metrics,all,,oof_medape,0.2854,0.0035,5,4720
+gbm_ghsl_static_only,True,opstina,ratio_by_change_2002_2011,all,< -40%,median_ratio,1.4900,0.0642,5,473
+gbm_ghsl_static_only,True,opstina,ratio_by_change_2002_2011,all,-40..-30%,median_ratio,1.2203,0.0098,5,416
+gbm_ghsl_static_only,True,opstina,ratio_by_change_2002_2011,all,-30..-20%,median_ratio,1.0996,0.0031,5,830
+gbm_ghsl_static_only,True,opstina,ratio_by_change_2002_2011,all,-20..-10%,median_ratio,1.0174,0.0044,5,1492
+gbm_ghsl_static_only,True,opstina,ratio_by_change_2002_2011,all,-10..0%,median_ratio,0.9037,0.0045,5,922
+gbm_ghsl_static_only,True,opstina,ratio_by_change_2002_2011,all,>= 0%,median_ratio,0.7607,0.0039,5,465
+gbm_footprints_ghsl_static,True,opstina,metrics,all,,oof_r2_log,0.8942,0.0054,5,4720
+gbm_footprints_ghsl_static,True,opstina,metrics,all,,oof_medape,0.2478,0.0053,5,4720
+gbm_footprints_ghsl_static,True,opstina,ratio_by_change_2002_2011,all,< -40%,median_ratio,1.2752,0.0241,5,473
+gbm_footprints_ghsl_static,True,opstina,ratio_by_change_2002_2011,all,-40..-30%,median_ratio,1.1291,0.0200,5,416
+gbm_footprints_ghsl_static,True,opstina,ratio_by_change_2002_2011,all,-30..-20%,median_ratio,1.0622,0.0051,5,830
+gbm_footprints_ghsl_static,True,opstina,ratio_by_change_2002_2011,all,-20..-10%,median_ratio,0.9919,0.0059,5,1492
+gbm_footprints_ghsl_static,True,opstina,ratio_by_change_2002_2011,all,-10..0%,median_ratio,0.9460,0.0039,5,922
+gbm_footprints_ghsl_static,True,opstina,ratio_by_change_2002_2011,all,>= 0%,median_ratio,0.9258,0.0117,5,465
+gbm_footprints_ghsl_observed_2018,True,opstina,metrics,all,,oof_r2_log,0.9002,0.0056,5,4720
+gbm_footprints_ghsl_observed_2018,True,opstina,metrics,all,,oof_medape,0.2415,0.0037,5,4720
+gbm_footprints_ghsl_observed_2018,True,opstina,ratio_by_change_2002_2011,all,< -40%,median_ratio,1.2483,0.0332,5,473
+gbm_footprints_ghsl_observed_2018,True,opstina,ratio_by_change_2002_2011,all,-40..-30%,median_ratio,1.1114,0.0097,5,416
+gbm_footprints_ghsl_observed_2018,True,opstina,ratio_by_change_2002_2011,all,-30..-20%,median_ratio,1.0616,0.0036,5,830
+gbm_footprints_ghsl_observed_2018,True,opstina,ratio_by_change_2002_2011,all,-20..-10%,median_ratio,0.9976,0.0043,5,1492
+gbm_footprints_ghsl_observed_2018,True,opstina,ratio_by_change_2002_2011,all,-10..0%,median_ratio,0.9430,0.0101,5,922
+gbm_footprints_ghsl_observed_2018,True,opstina,ratio_by_change_2002_2011,all,>= 0%,median_ratio,0.9193,0.0111,5,465
+gbm_footprints_ghsl_static_observed_2018,True,opstina,metrics,all,,oof_r2_log,0.9009,0.0054,5,4720
+gbm_footprints_ghsl_static_observed_2018,True,opstina,metrics,all,,oof_medape,0.2388,0.0038,5,4720
+gbm_footprints_ghsl_static_observed_2018,True,opstina,ratio_by_change_2002_2011,all,< -40%,median_ratio,1.2325,0.0386,5,473
+gbm_footprints_ghsl_static_observed_2018,True,opstina,ratio_by_change_2002_2011,all,-40..-30%,median_ratio,1.0886,0.0133,5,416
+gbm_footprints_ghsl_static_observed_2018,True,opstina,ratio_by_change_2002_2011,all,-30..-20%,median_ratio,1.0637,0.0087,5,830
+gbm_footprints_ghsl_static_observed_2018,True,opstina,ratio_by_change_2002_2011,all,-20..-10%,median_ratio,0.9979,0.0029,5,1492
+gbm_footprints_ghsl_static_observed_2018,True,opstina,ratio_by_change_2002_2011,all,-10..0%,median_ratio,0.9452,0.0050,5,922
+gbm_footprints_ghsl_static_observed_2018,True,opstina,ratio_by_change_2002_2011,all,>= 0%,median_ratio,0.9256,0.0120,5,465
+gbm_footprints,True,okrug,metrics,all,,oof_r2_log,0.7864,0.0056,5,4720
+gbm_footprints,True,okrug,metrics,all,,oof_medape,0.3224,0.0066,5,4720
+gbm_footprints,True,okrug,ratio_by_change_2002_2011,all,< -40%,median_ratio,1.4006,0.0293,5,473
+gbm_footprints,True,okrug,ratio_by_change_2002_2011,all,-40..-30%,median_ratio,1.2856,0.0260,5,416
+gbm_footprints,True,okrug,ratio_by_change_2002_2011,all,-30..-20%,median_ratio,1.0946,0.0205,5,830
+gbm_footprints,True,okrug,ratio_by_change_2002_2011,all,-20..-10%,median_ratio,0.9879,0.0121,5,1492
+gbm_footprints,True,okrug,ratio_by_change_2002_2011,all,-10..0%,median_ratio,0.8931,0.0105,5,922
+gbm_footprints,True,okrug,ratio_by_change_2002_2011,all,>= 0%,median_ratio,0.8754,0.0089,5,465
+gbm_ghsl_observed_2018_only,True,okrug,metrics,all,,oof_r2_log,0.8737,0.0071,5,4720
+gbm_ghsl_observed_2018_only,True,okrug,metrics,all,,oof_medape,0.2719,0.0060,5,4720
+gbm_ghsl_observed_2018_only,True,okrug,ratio_by_change_2002_2011,all,< -40%,median_ratio,1.3144,0.0443,5,473
+gbm_ghsl_observed_2018_only,True,okrug,ratio_by_change_2002_2011,all,-40..-30%,median_ratio,1.1536,0.0260,5,416
+gbm_ghsl_observed_2018_only,True,okrug,ratio_by_change_2002_2011,all,-30..-20%,median_ratio,1.0997,0.0100,5,830
+gbm_ghsl_observed_2018_only,True,okrug,ratio_by_change_2002_2011,all,-20..-10%,median_ratio,1.0011,0.0074,5,1492
+gbm_ghsl_observed_2018_only,True,okrug,ratio_by_change_2002_2011,all,-10..0%,median_ratio,0.9280,0.0093,5,922
+gbm_ghsl_observed_2018_only,True,okrug,ratio_by_change_2002_2011,all,>= 0%,median_ratio,0.8766,0.0090,5,465
+gbm_ghsl_static_only,True,okrug,metrics,all,,oof_r2_log,0.8608,0.0061,5,4720
+gbm_ghsl_static_only,True,okrug,metrics,all,,oof_medape,0.2956,0.0038,5,4720
+gbm_ghsl_static_only,True,okrug,ratio_by_change_2002_2011,all,< -40%,median_ratio,1.4111,0.0590,5,473
+gbm_ghsl_static_only,True,okrug,ratio_by_change_2002_2011,all,-40..-30%,median_ratio,1.1982,0.0311,5,416
+gbm_ghsl_static_only,True,okrug,ratio_by_change_2002_2011,all,-30..-20%,median_ratio,1.0977,0.0096,5,830
+gbm_ghsl_static_only,True,okrug,ratio_by_change_2002_2011,all,-20..-10%,median_ratio,1.0147,0.0100,5,1492
+gbm_ghsl_static_only,True,okrug,ratio_by_change_2002_2011,all,-10..0%,median_ratio,0.8975,0.0091,5,922
+gbm_ghsl_static_only,True,okrug,ratio_by_change_2002_2011,all,>= 0%,median_ratio,0.7331,0.0129,5,465
+gbm_footprints_ghsl_static,True,okrug,metrics,all,,oof_r2_log,0.8714,0.0027,5,4720
+gbm_footprints_ghsl_static,True,okrug,metrics,all,,oof_medape,0.2659,0.0031,5,4720
+gbm_footprints_ghsl_static,True,okrug,ratio_by_change_2002_2011,all,< -40%,median_ratio,1.2485,0.0585,5,473
+gbm_footprints_ghsl_static,True,okrug,ratio_by_change_2002_2011,all,-40..-30%,median_ratio,1.1371,0.0304,5,416
+gbm_footprints_ghsl_static,True,okrug,ratio_by_change_2002_2011,all,-30..-20%,median_ratio,1.0570,0.0135,5,830
+gbm_footprints_ghsl_static,True,okrug,ratio_by_change_2002_2011,all,-20..-10%,median_ratio,0.9951,0.0071,5,1492
+gbm_footprints_ghsl_static,True,okrug,ratio_by_change_2002_2011,all,-10..0%,median_ratio,0.9409,0.0089,5,922
+gbm_footprints_ghsl_static,True,okrug,ratio_by_change_2002_2011,all,>= 0%,median_ratio,0.9236,0.0124,5,465
+gbm_footprints_ghsl_observed_2018,True,okrug,metrics,all,,oof_r2_log,0.8772,0.0034,5,4720
+gbm_footprints_ghsl_observed_2018,True,okrug,metrics,all,,oof_medape,0.2571,0.0042,5,4720
+gbm_footprints_ghsl_observed_2018,True,okrug,ratio_by_change_2002_2011,all,< -40%,median_ratio,1.1594,0.0453,5,473
+gbm_footprints_ghsl_observed_2018,True,okrug,ratio_by_change_2002_2011,all,-40..-30%,median_ratio,1.0996,0.0188,5,416
+gbm_footprints_ghsl_observed_2018,True,okrug,ratio_by_change_2002_2011,all,-30..-20%,median_ratio,1.0694,0.0113,5,830
+gbm_footprints_ghsl_observed_2018,True,okrug,ratio_by_change_2002_2011,all,-20..-10%,median_ratio,1.0006,0.0088,5,1492
+gbm_footprints_ghsl_observed_2018,True,okrug,ratio_by_change_2002_2011,all,-10..0%,median_ratio,0.9410,0.0080,5,922
+gbm_footprints_ghsl_observed_2018,True,okrug,ratio_by_change_2002_2011,all,>= 0%,median_ratio,0.9113,0.0094,5,465
+gbm_footprints_ghsl_static_observed_2018,True,okrug,metrics,all,,oof_r2_log,0.8784,0.0037,5,4720
+gbm_footprints_ghsl_static_observed_2018,True,okrug,metrics,all,,oof_medape,0.2554,0.0030,5,4720
+gbm_footprints_ghsl_static_observed_2018,True,okrug,ratio_by_change_2002_2011,all,< -40%,median_ratio,1.1678,0.0657,5,473
+gbm_footprints_ghsl_static_observed_2018,True,okrug,ratio_by_change_2002_2011,all,-40..-30%,median_ratio,1.1011,0.0115,5,416
+gbm_footprints_ghsl_static_observed_2018,True,okrug,ratio_by_change_2002_2011,all,-30..-20%,median_ratio,1.0677,0.0164,5,830
+gbm_footprints_ghsl_static_observed_2018,True,okrug,ratio_by_change_2002_2011,all,-20..-10%,median_ratio,0.9986,0.0111,5,1492
+gbm_footprints_ghsl_static_observed_2018,True,okrug,ratio_by_change_2002_2011,all,-10..0%,median_ratio,0.9378,0.0063,5,922
+gbm_footprints_ghsl_static_observed_2018,True,okrug,ratio_by_change_2002_2011,all,>= 0%,median_ratio,0.9139,0.0095,5,465
